@@ -1,0 +1,239 @@
+<!doctype html>
+<!-- Strans Global | A sourcing desk for buyers who know a material, code or industry.
+     Use the Rosette kit's plum, copper and linen with actual vector artwork.
+     Keep product search visible ahead of the photographic introduction.
+     Use one shared catalogue and enquiry draft across all entry points.
+     Check the desktop and mobile journeys through export and enquiry. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find industrial chemicals and ingredients by product, category, industry or HS code. Browse the Strans Global catalog and prepare a sourcing enquiry.">
+  <meta name="theme-color" content="#412137">
+  <title>Strans Global | Industrial Chemicals &amp; Ingredients</title>
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="preload" href="assets/Playfair.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/catalog.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+  <header id="top">
+    <div class="shell mast">
+      <a class="wordmark" href="#top"><img src="assets/primary.svg" alt="Strans Global home"></a>
+      <form id="quick-search" role="search" aria-label="Search the entire catalog">
+        <input id="hero-search" type="search" aria-label="Product name, HS code or keyword" placeholder="Search by product name, HS code or keyword" autocomplete="off" aria-controls="suggestions">
+        <button aria-label="Search catalog"><svg><use href="#search"/></svg></button>
+        <div id="suggestions" hidden></div>
+      </form>
+      <button class="button primary" data-enquiry><svg><use href="#file"/></svg>Request a quote</button>
+      <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="main-nav"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+    </div>
+    <div class="nav-wrap">
+      <nav class="shell" id="main-nav" aria-label="Main">
+        <div class="drop">
+          <button aria-controls="cat-nav" aria-expanded="false">Product categories <svg><use href="#chevron"/></svg></button>
+          <div id="cat-nav" class="submenu" hidden></div>
+        </div>
+        <div class="drop">
+          <button aria-controls="ind-nav" aria-expanded="false">Industries <svg><use href="#chevron"/></svg></button>
+          <div id="ind-nav" class="submenu" hidden></div>
+        </div>
+        <a href="#products" data-all>Product catalog</a>
+        <a href="#about">About us</a>
+        <a href="#contact">Contact</a>
+        <button id="download-all"><svg><use href="#download"/></svg>Download catalog</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-label="Sourcing highlights" aria-roledescription="carousel">
+      <article class="slide freight">
+        <img src="assets/freight.webp" fetchpriority="high" alt="">
+        <div class="shell">
+          <h1>Industrial chemicals<br>&amp; ingredients</h1>
+          <p>Find raw materials for manufacturing and distribution. Search the catalog by product, industry or HS code.</p>
+          <a class="button light" href="#products" data-all>Explore products</a>
+        </div>
+      </article>
+      <article class="slide port" hidden>
+        <img src="assets/terminal.webp" alt="">
+        <div class="shell">
+          <h2>Find materials<br>for your industry</h2>
+          <p>Explore eight industries, from food and pharmaceuticals to construction and glass manufacturing.</p>
+          <a class="button light" href="#industries">Browse industries</a>
+        </div>
+      </article>
+      <article class="slide lab" hidden>
+        <img src="assets/lab.webp" alt="">
+        <div class="shell">
+          <h2>Check the grade<br>before you order</h2>
+          <p>Ask for the technical data sheet, safety data sheet and packaging options for the material you need.</p>
+          <button class="button light" data-enquiry>Request a quote</button>
+        </div>
+      </article>
+      <div class="shell controls">
+        <div class="markers">
+          <button aria-label="Show products" aria-pressed="true"></button>
+          <button aria-label="Show industries" aria-pressed="false"></button>
+          <button aria-label="Show enquiry" aria-pressed="false"></button>
+        </div>
+        <button class="prev" aria-label="Previous slide"><svg><use href="#chevron"/></svg></button>
+        <button class="next" aria-label="Next slide"><svg><use href="#chevron"/></svg></button>
+        <span id="slide-status" class="sr" role="status"></span>
+      </div>
+    </section>
+    <section class="section shell" id="categories">
+      <div class="section-heading"><h2>Product categories</h2><a class="text-button" href="#products" data-all>View all products</a></div>
+      <div id="category-grid"></div>
+    </section>
+    <section id="industries">
+      <div class="shell section"><h2>Browse by industry</h2><div id="industry-grid"></div></div>
+    </section>
+    <section id="products">
+      <div class="section shell">
+        <div class="section-heading">
+          <h2 id="catalog-title" tabindex="-1">Product catalog</h2>
+          <button class="button outline" id="download-catalog"><svg><use href="#download"/></svg>Download results</button>
+        </div>
+        <div class="catalog-filters" role="search" aria-label="Filter products">
+          <label>Product or HS code<input id="catalog-search" type="search" placeholder="Search products"></label>
+          <label>Category<select id="category-filter"><option value="">All categories</option></select></label>
+          <label>Industry<select id="industry-filter"><option value="">All industries</option></select></label>
+          <label class="checkbox-label"><input type="checkbox" id="code-filter">With HS code</label>
+        </div>
+        <div class="results-bar">
+          <p id="result-count" role="status"></p>
+          <button id="reset-filters" class="text-button" hidden>Clear filters</button>
+        </div>
+        <div id="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Product</th><th scope="col">Industry / customers</th><th scope="col">HS code</th></tr></thead>
+            <tbody id="product-rows"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="empty-state" hidden>
+          <h3>No matching products</h3>
+          <p>Try a different name or HS code, or clear the filters.</p>
+        </div>
+        <div class="pagination" aria-label="Catalog pages" id="pagination" hidden>
+          <button class="button outline" id="previous-page">Previous</button>
+          <span id="page-number"></span>
+          <button class="button outline" id="next-page">Next</button>
+        </div>
+      </div>
+    </section>
+    <section id="about">
+      <div class="shell section">
+        <img src="assets/warehouse.webp" width="1200" height="800" alt="Sealed drums and bulk containers in a warehouse aisle" loading="lazy">
+        <div>
+          <h2>About Strans Global</h2>
+          <p>Strans Global sources industrial chemicals and ingredients for manufacturers and distributors. Our range includes chemical salts, minerals, food additives and polymers.</p>
+          <p>For international orders, the grade, pack size and delivery destination all affect the quote. Tell us what your production process requires and where the material needs to go.</p>
+          <button class="button primary" data-enquiry>Request a quote</button>
+        </div>
+      </div>
+    </section>
+    <section id="why" class="shell section" aria-labelledby="why-title">
+      <h2 id="why-title">Why source with Strans Global?</h2>
+      <div class="benefits">
+        <div>
+          <h3>Find the right material</h3>
+          <p>Browse six product categories across eight industries. Search by an alternate name or abbreviation, such as CMC, to find a match.</p>
+          <a href="#categories" class="text-button">Browse categories</a>
+        </div>
+        <div>
+          <h3>Check trade details</h3>
+          <p>Filter by HS code where available. Download your selection as a CSV file to review with your purchasing team.</p>
+          <a href="#products" data-all class="text-button">Compare products</a>
+        </div>
+        <div>
+          <h3>Specify what you need</h3>
+          <p>Include grade, quantity, packaging and destination in one request. Ask for technical and safety data sheets at the same time.</p>
+          <button class="text-button" data-enquiry>Request a quote</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="shell footer-inner">
+      <div class="footer-brand">
+        <a class="wordmark" href="#top"><img src="assets/reverse.svg" alt="Strans Global home"></a>
+        <p>Industrial chemicals &amp; ingredients<br>Import &amp; export</p>
+      </div>
+      <nav aria-label="Catalog links">
+        <strong>Products</strong>
+        <a href="#categories">Product categories</a>
+        <a href="#industries">Industries</a>
+        <a href="#products" data-all>Product catalog</a>
+      </nav>
+      <nav aria-label="Company links">
+        <strong>Company</strong>
+        <a href="#about">About us</a>
+        <a href="#why">Why Strans Global</a>
+      </nav>
+      <div class="sales">
+        <strong>Sales enquiries</strong>
+        <button data-enquiry>Request a quote</button>
+        <address id="sales-contact">
+          <span>[Sales email]</span>
+          <span>[Business phone]</span>
+          <span>[Office address]</span>
+        </address>
+      </div>
+    </div>
+    <div class="shell legal"><span>© <span id="year"></span> Strans Global</span><a href="#top">Back to top</a></div>
+  </footer>
+  <dialog id="product-dialog" aria-labelledby="product-title">
+    <div class="dialog-content">
+      <form method="dialog" class="dialog-close"><button type="submit" aria-label="Close product details">×</button></form>
+      <h2 id="product-title"></h2>
+      <dl class="product-meta" id="product-meta"></dl>
+      <div class="product-actions">
+        <button class="button primary" type="button" id="product-enquiry">Request a quote</button>
+        <button class="button outline" type="button" id="product-document-enquiry">Request data sheets</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="enquiry-dialog" aria-labelledby="enquiry-title">
+    <div class="dialog-content">
+      <form method="dialog" class="dialog-close"><button type="submit" aria-label="Close enquiry">×</button></form>
+      <h2 id="enquiry-title">Prepare a quote request</h2>
+      <p class="enquiry-help">Copy or download your request to send to sales. Nothing is sent automatically.</p>
+      <form id="enquiry-form" class="enquiry-form" data-sales-email="">
+        <label>Product<input name="product" id="enquiry-product" list="product-options" required></label>
+        <datalist id="product-options"></datalist>
+        <div class="form-pair" id="order-details">
+          <label>Quantity <span>(optional)</span><input name="quantity" placeholder="e.g. 1,000 kg"></label>
+          <label>Destination <span>(optional)</span><input name="destination"></label>
+        </div>
+        <div class="form-pair">
+          <label>Packaging <span>(optional)</span><input name="packaging" placeholder="Pack type and size"></label>
+          <label>Reply email <span>(optional)</span><input type="email" autocomplete="email" name="replyEmail"></label>
+        </div>
+        <label>Grade or specifications <span>(optional)</span><textarea name="notes" rows="2"></textarea></label>
+        <fieldset>
+          <legend>Include in your request</legend>
+          <label><input type="checkbox" name="pricing" checked>Price quotation</label>
+          <label><input type="checkbox" name="documents" value="TDS">Technical data sheet (TDS)</label>
+          <label><input type="checkbox" name="documents" value="SDS">Safety data sheet (SDS)</label>
+        </fieldset>
+        <button type="submit" class="button primary" id="enquiry-email" value="email" hidden>Open email draft</button>
+        <div class="form-actions">
+          <button class="button primary" type="submit" value="copy">Copy request</button>
+          <button class="button outline" type="submit" value="download">Download request</button>
+        </div>
+        <p id="enquiry-status" role="status" hidden></p>
+        <textarea id="enquiry-output" aria-label="Prepared enquiry" rows="5" readonly hidden></textarea>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>

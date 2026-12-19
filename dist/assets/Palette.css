@@ -1,0 +1,8 @@
+:root {
+  --sg-ink: #412137;
+  --sg-accent: #A14B34;
+  --sg-highlight: #F2B684;
+  --sg-paper: #FBF3EA;
+  --sg-heading: "Playfair Display", Georgia, serif;
+  --sg-body: Inter, "Segoe UI", sans-serif;
+}
