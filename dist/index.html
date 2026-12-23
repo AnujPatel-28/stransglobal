@@ -14,6 +14,8 @@
   <link rel="icon" href="assets/favicon.ico">
   <link rel="preload" href="assets/Playfair.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/catalog-data.js" defer></script>
+  <script src="assets/enquiry.js" defer></script>
   <script src="assets/catalog.js" defer></script>
 </head>
 <body>
@@ -66,7 +68,7 @@
         <img src="assets/terminal.webp" alt="">
         <div class="shell">
           <h2>Find materials<br>for your industry</h2>
-          <p>Explore eight industries, from food and pharmaceuticals to construction and glass manufacturing.</p>
+          <p>Explore products for food, manufacturing, water treatment and other industries.</p>
           <a class="button light" href="#industries">Browse industries</a>
         </div>
       </article>
@@ -90,7 +92,7 @@
       </div>
     </section>
     <section class="section shell" id="categories">
-      <div class="section-heading"><h2>Product categories</h2><a class="text-button" href="#products" data-all>View all products</a></div>
+      <div class="section-heading"><h2>Product categories</h2><a class="text-button" href="products/">View all products</a></div>
       <div id="category-grid"></div>
     </section>
     <section id="industries">
@@ -100,7 +102,10 @@
       <div class="section shell">
         <div class="section-heading">
           <h2 id="catalog-title" tabindex="-1">Product catalog</h2>
-          <button class="button outline" id="download-catalog"><svg><use href="#download"/></svg>Download results</button>
+          <div class="catalog-actions">
+            <a class="text-button" href="products/">Browse all products</a>
+            <button class="button outline" id="download-catalog"><svg><use href="#download"/></svg>Download results</button>
+          </div>
         </div>
         <div class="catalog-filters" role="search" aria-label="Filter products">
           <label>Product or HS code<input id="catalog-search" type="search" placeholder="Search products"></label>
@@ -145,7 +150,7 @@
       <div class="benefits">
         <div>
           <h3>Find the right material</h3>
-          <p>Browse six product categories across eight industries. Search by an alternate name or abbreviation, such as CMC, to find a match.</p>
+          <p>Browse materials by category or industry. Search by an alternate name or abbreviation, such as CMC, to find a match.</p>
           <a href="#categories" class="text-button">Browse categories</a>
         </div>
         <div>
@@ -190,18 +195,6 @@
     </div>
     <div class="shell legal"><span>© <span id="year"></span> Strans Global</span><a href="#top">Back to top</a></div>
   </footer>
-  <dialog id="product-dialog" aria-labelledby="product-title">
-    <div class="dialog-content">
-      <form method="dialog" class="dialog-close"><button type="submit" aria-label="Close product details">×</button></form>
-      <h2 id="product-title"></h2>
-      <dl class="product-meta" id="product-meta"></dl>
-      <div class="product-actions">
-        <button class="button primary" type="button" id="product-enquiry">Request a quote</button>
-        <button class="button outline" type="button" id="product-document-enquiry">Request data sheets</button>
-      </div>
-    </div>
-  </dialog>
-
   <dialog id="enquiry-dialog" aria-labelledby="enquiry-title">
     <div class="dialog-content">
       <form method="dialog" class="dialog-close"><button type="submit" aria-label="Close enquiry">×</button></form>

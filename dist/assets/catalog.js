@@ -1,6 +1,8 @@
 'use strict';
 
 const industries = [
+  { id: 'water', name: 'Water Treatment', icon: 'M12 2C10 6 5 10 5 15a7 7 0 0 0 14 0c0-5-5-9-7-13ZM9 16a3 3 0 0 0 3 3' },
+  { id: 'chemical', name: 'Chemical Manufacturing', icon: 'M9 2h6m-5 0v8L4 19a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-6-9V2M7 15h10' },
   { id: 'food', name: 'Food & Ingredients', icon: 'M12 22V8M12 8C7 5 12 1 12 1S17 5 12 8ZM12 14Q5 14 5 7Q12 7 12 14ZM12 14Q19 14 19 7Q12 7 12 14ZM12 21Q5 21 5 14Q12 14 12 21ZM12 21Q19 21 19 14Q12 14 12 21Z' },
   { id: 'detergents', name: 'Detergents & Textiles', icon: 'M2 8L5 4L9 3Q12 9 15 3L19 4L22 8L18 11L17 10V21H7V10L6 11Z' },
   { id: 'coatings', name: 'Paints & Plastics', icon: 'M3 3H18V10H3ZM18 6H22V13H11V16M9 16H13V22H9Z' },
@@ -11,37 +13,6 @@ const industries = [
   { id: 'pharma', name: 'Pharmaceuticals', icon: 'M5 11L12 4A5.66 5.66 0 0 1 20 12L12 20A5.66 5.66 0 0 1 4 12ZM8 8L16 16' },
 ];
 
-const products = [
-  { category: 'salts', name: 'Sodium Sulphate', grade: 'Sodium Sulphate Anhydrous', customers: 'Detergent manufacturers', industries: ['detergents'], hs: '28331100', keywords: 'Sodium Sulfate' },
-  { category: 'salts', name: 'Sodium Bicarbonate', customers: 'Food and chemical distributors', industries: ['food'], hs: '28363000' },
-  { category: 'minerals', name: 'Calcium Carbonate', customers: 'Paint and plastic manufacturers', industries: ['coatings'] },
-  { category: 'additives', name: 'Citric Acid', customers: 'Food ingredient distributors', industries: ['food'] },
-  { category: 'salts', name: 'Sodium Gluconate', customers: 'Construction chemical manufacturers', industries: ['construction'] },
-  { category: 'starches', name: 'CMC', alias: 'Carboxymethyl Cellulose', customers: 'Detergent and textile industries', industries: ['detergents'] },
-  { category: 'salts', name: 'Sodium Tripolyphosphate (STPP)', customers: 'Detergent manufacturers', industries: ['detergents'], hs: '28353100' },
-  { category: 'salts', name: 'Magnesium Sulphate', customers: 'Fertilizer manufacturers', industries: ['agriculture'], keywords: 'Magnesium Sulfate' },
-  { category: 'minerals', name: 'Talc Powder', customers: 'Plastic and paint industries', industries: ['coatings'] },
-  { category: 'minerals', name: 'Bentonite', customers: 'Foundry and drilling industries', industries: ['foundry'] },
-  { category: 'minerals', name: 'Kaolin Clay', customers: 'Ceramic manufacturers', industries: ['ceramics'] },
-  { category: 'additives', name: 'Sodium Citrate', customers: 'Food and pharmaceutical industries', industries: ['food', 'pharma'] },
-  { category: 'salts', name: 'Sodium Carbonate (Soda Ash)', customers: 'Glass manufacturers', industries: ['ceramics'], hs: '28362000' },
-  { category: 'additives', name: 'Sodium Benzoate', customers: 'Food manufacturers', industries: ['food'] },
-  { category: 'starches', name: 'Guar Gum', customers: 'Food and industrial manufacturers', industries: ['food'] },
-  { category: 'additives', name: 'Potassium Sorbate', hs: '291619' },
-  { category: 'additives', name: 'Sorbitol Powder', hs: '290544' },
-  { category: 'starches', name: 'Xanthan Gum', hs: '391390' },
-  { category: 'salts', name: 'Sodium Formate', hs: '29151200' },
-  { category: 'starches', name: 'Sodium Alginate', hs: '391310' },
-  { category: 'starches', name: 'Starch', hs: '1108' },
-  { category: 'starches', name: 'Modified Starch', hs: '3505' },
-  { category: 'polymers', name: 'Polyvinyl Alcohol (PVA)', hs: '390530' },
-  { category: 'polymers', name: 'Polyvinyl Acetate', hs: '3905' },
-  { category: 'stearates', name: 'Calcium Stearate', hs: '291570' },
-  { category: 'stearates', name: 'Magnesium Stearate', hs: '291570' },
-  { category: 'stearates', name: 'Zinc Stearate', hs: '291570' },
-  { category: 'polymers', name: 'Acrylic Polymer Powder', hs: '3906' },
-];
-
 const byId = (id) => document.getElementById(id);
 const catalogSearch = byId('catalog-search');
 const heroSearch = byId('hero-search');
@@ -49,31 +20,9 @@ const industryFilter = byId('industry-filter');
 const codeFilter = byId('code-filter');
 const productRows = byId('product-rows');
 const catalogTitle = byId('catalog-title');
-const productDialog = byId('product-dialog');
-const enquiryDialog = byId('enquiry-dialog');
-const enquiryForm = byId('enquiry-form');
-const enquiryProduct = byId('enquiry-product');
-const enquiryStatus = byId('enquiry-status');
-const enquiryOutput = byId('enquiry-output');
-const enquiryEmail = byId('enquiry-email');
-const configuredSalesEmail = enquiryForm.dataset.salesEmail?.trim() || '';
-const salesEmail = /^[\w.+-]+@[\w-]+(?:\.[\w-]+)+$/.test(configuredSalesEmail) ? configuredSalesEmail : '';
-const documentNames = {
-  TDS: 'Technical Data Sheet (TDS)',
-  SDS: 'Safety Data Sheet (SDS)',
-};
 const pageSize = 8;
 let page = 1;
 let results = [];
-let selectedProduct;
-const pricing = enquiryForm.elements.pricing;
-const documentChecks = [...enquiryForm.querySelectorAll('input[name="documents"]')];
-function updateRequestType() {
-  const anyDocs = documentChecks.some(input => input.checked);
-  pricing.setCustomValidity(pricing.checked || anyDocs ? '' : 'Select a quote or at least one data sheet.');
-  byId('enquiry-title').textContent = pricing.checked ? 'Prepare a quote request' : 'Request data sheets';
-  byId('order-details').hidden = !pricing.checked;
-}
 
 function node(tag, className, text) {
   const element = document.createElement(tag);
@@ -87,15 +36,6 @@ function jumpToCatalog() {
   catalogTitle.focus({ preventScroll: true });
   byId('products').scrollIntoView();
 }
-
-const categories = [
-  { id: 'salts', name: 'Chemical salts' },
-  { id: 'minerals', name: 'Minerals & clays' },
-  { id: 'additives', name: 'Food additives' },
-  { id: 'starches', name: 'Gums & starches' },
-  { id: 'polymers', name: 'Polymers' },
-  { id: 'stearates', name: 'Stearates' },
-];
 
 const categoryFilter = byId('category-filter');
 const categoryName = product => categories.find(c => c.id === product.category).name;
@@ -131,7 +71,7 @@ function renderChoices(items, type, filter) {
       choice.append(icon);
     } else {
       const image = new Image();
-      image.src = 'assets/' + item.id + '.webp';
+      image.src = 'assets/' + item.image + '.webp';
       image.alt = '';
       const frame = node('span', 'photo');
       frame.append(image);
@@ -153,7 +93,7 @@ function matches(product, terms) {
 }
 
 function normalizeSearch(text) {
-  return text.toLowerCase().replace(/(?<=\d)[.,-](?=\d)/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  return text.toLowerCase().replaceAll('₂', '2').replace(/(?<=\d)[.,-](?=\d)/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
 function applyFilters() {
@@ -173,11 +113,11 @@ function applyFilters() {
 function buildRow(product) {
   const row = node('tr');
   const productCell = node('td');
-  const button = node('button', 'product-link', product.name);
-  button.type = 'button';
-  button.addEventListener('click', () => openProduct(product));
-  productCell.append(button);
-  if (product.grade || product.alias) productCell.append(node('span', 'product-alias', product.grade || product.alias));
+  const link = node('a', 'product-link', product.name);
+  link.href = productHref(product);
+  productCell.append(link);
+  const subtitle = product.alias || product.grade || categoryName(product);
+  productCell.append(node('span', 'product-alias', subtitle));
   row.append(productCell, node('td', '', product.customers || '—'), node('td', 'hs-code', product.hs || '—'));
   return row;
 }
@@ -208,116 +148,13 @@ function changePage(direction) {
   byId('result-count').scrollIntoView({ block: 'start' });
 }
 
-function openProduct(product) {
-  selectedProduct = product;
-  byId('product-title').textContent = product.name;
-  const fields = [
-    ['Category', categoryName(product)],
-    ['Grade', product.grade || 'Confirm grade with sales'],
-    ['Full name', product.alias],
-    ['Industry / customers', product.customers],
-    [product.grade ? 'HS code for this grade' : 'HS code', product.hs],
-    ['Specifications', 'Request a technical data sheet'],
-    ['Packaging', 'Confirm pack sizes with sales'],
-  ];
-  const details = fields.filter(([, value]) => value).map(([label, value]) => {
-    const item = node('div');
-    item.append(node('dt', '', label), node('dd', '', value));
-    return item;
-  });
-  byId('product-meta').replaceChildren(...details);
-  productDialog.showModal();
-}
-
-function openEnquiry(product, requestDocuments = false) {
-  enquiryForm.reset();
-  pricing.checked = !requestDocuments;
-  enquiryProduct.setCustomValidity('');
-  enquiryProduct.value = product?.grade || product?.name || '';
-  if (requestDocuments) {
-    for (const checkbox of enquiryForm.querySelectorAll('input[name="documents"]')) {
-      checkbox.checked = Object.hasOwn(documentNames, checkbox.value);
-    }
-  }
-  enquiryStatus.hidden = true;
-  enquiryOutput.hidden = true;
-  enquiryOutput.value = '';
-  updateRequestType();
-  enquiryDialog.showModal();
-  enquiryProduct.focus();
-}
-
-function downloadFile(contents, type, filename) {
-  const url = URL.createObjectURL(new Blob([contents], { type }));
-  const anchor = node('a');
-  anchor.href = url;
-  anchor.download = filename;
-  anchor.click();
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
 function downloadCatalog(items) {
   const records = [
     ['Product', 'Grade', 'Alternative name', 'Industry / customers', 'HS code'],
     ...items.map((product) => [product.name, product.grade, product.alias, product.customers, product.hs]),
   ];
   const csv = records.map((record) => record.map((value) => `"${(value || '').replaceAll('"', '""')}"`).join(',')).join('\r\n');
-  downloadFile(`\uFEFF${csv}\r\n`, 'text/csv;charset=utf-8', 'strans-global-catalog.csv');
-}
-
-async function prepareEnquiry(event) {
-  event.preventDefault();
-  const formData = new FormData(enquiryForm);
-  const product = formData.get('product').trim();
-  if (!product) {
-    enquiryProduct.setCustomValidity('Enter a product name.');
-    enquiryProduct.reportValidity();
-    return;
-  }
-  const quantity = formData.get('quantity').trim();
-  const destination = formData.get('destination').trim();
-  const notes = formData.get('notes').trim();
-  const packaging = formData.get('packaging')?.trim();
-  const replyEmail = formData.get('replyEmail')?.trim();
-  const documents = Object.keys(documentNames)
-    .filter((name) => formData.getAll('documents').includes(name))
-    .map((name) => documentNames[name]);
-  const request = !pricing.checked && documents.length
-    ? `Please provide the requested documents for ${product}.`
-    : `Please provide a quotation for ${product}.`;
-  const message = [
-    'Hello Strans Global,',
-    '',
-    request,
-    pricing.checked && quantity && `Quantity: ${quantity}`,
-    pricing.checked && destination && `Destination: ${destination}`,
-    packaging && `Packaging requirements: ${packaging}`,
-    notes && `Grade, specifications or other requirements: ${notes}`,
-    documents.length > 0 && `Requested documents: ${documents.join(', ')}`,
-    replyEmail && `Reply email: ${replyEmail}`,
-    '',
-    'Thank you.',
-  ].filter((line) => typeof line === 'string').join('\n');
-  enquiryOutput.value = message;
-  enquiryOutput.hidden = false;
-  if (event.submitter?.value === 'download') {
-    downloadFile(message, 'text/plain;charset=utf-8', 'strans-global-enquiry.txt');
-    enquiryStatus.textContent = 'Enquiry downloaded.';
-  } else if (event.submitter?.value === 'email' && salesEmail) {
-    const subject = !pricing.checked && documents.length ? 'Technical document request' : 'Quotation enquiry';
-    enquiryStatus.textContent = 'Draft ready. Review and send it from your email app.';
-    window.location.href = `mailto:${salesEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message.replaceAll('\n', '\r\n'))}`;
-  } else {
-    try {
-      await navigator.clipboard.writeText(message);
-      enquiryStatus.textContent = 'Enquiry copied to the clipboard.';
-    } catch {
-      enquiryOutput.focus();
-      enquiryOutput.select();
-      enquiryStatus.textContent = 'The enquiry is selected and ready to copy.';
-    }
-  }
-  if (enquiryOutput.value === message) enquiryStatus.hidden = false;
+  saveDownload(`\uFEFF${csv}\r\n`, 'text/csv;charset=utf-8', 'strans-global-catalog.csv');
 }
 
 renderChoices(categories, 'category', categoryFilter);
@@ -327,9 +164,8 @@ if (missingIndustries) {
   industryFilter.append(new Option('Industry not listed (' + missingIndustries + ')', 'unlisted'));
 }
 applyFilters();
-byId('year').textContent = new Date().getFullYear();
 for (const product of products) {
-  byId('product-options').append(node('option', '', product.grade || product.name));
+  byId('product-options').append(node('option', '', productLabel(product)));
 }
 
 catalogSearch.addEventListener('input', () => {
@@ -421,14 +257,9 @@ function suggest() {
   if (!query) return;
   const found = products.filter(p => matches(p, query.split(' ')));
   for (const product of found.slice(0, 5)) {
-    const result = node('button', '', product.name);
-    result.type = 'button';
+    const result = node('a', '', product.name);
+    result.href = productHref(product);
     result.append(node('small', '', product.hs || categoryName(product)));
-    result.addEventListener('click', () => {
-      heroSearch.focus();
-      suggestions.hidden = true;
-      openProduct(product);
-    });
     suggestions.append(result);
   }
   if (found.length) {
@@ -444,7 +275,7 @@ searchForm.addEventListener('keydown', e => {
   if (!['ArrowDown','ArrowUp'].includes(e.key)) return;
   if (suggestions.hidden && e.target === heroSearch) suggest();
   if (suggestions.hidden) return;
-  const list = [heroSearch, ...suggestions.querySelectorAll('button')];
+  const list = [heroSearch, ...suggestions.querySelectorAll('a, button')];
   const index = list.indexOf(e.target);
   if (index < 0) return;
   e.preventDefault();
@@ -472,23 +303,3 @@ function showSlide(index) {
 markers.forEach((item, index) => item.addEventListener('click', () => showSlide(index)));
 document.querySelector('.prev').addEventListener('click', () => showSlide(currentSlide - 1));
 document.querySelector('.next').addEventListener('click', () => showSlide(currentSlide + 1));
-
-for (const trigger of document.querySelectorAll('[data-enquiry]')) {
-  trigger.addEventListener('click', () => openEnquiry());
-}
-byId('product-enquiry').addEventListener('click', () => {
-  productDialog.close();
-  openEnquiry(selectedProduct);
-});
-byId('product-document-enquiry')?.addEventListener('click', () => {
-  productDialog.close();
-  openEnquiry(selectedProduct, true);
-});
-if (enquiryEmail) enquiryEmail.hidden = !salesEmail;
-enquiryProduct.addEventListener('input', () => enquiryProduct.setCustomValidity(''));
-enquiryForm.addEventListener('submit', prepareEnquiry);
-enquiryForm.addEventListener('input', () => {
-  updateRequestType();
-  enquiryOutput.hidden = enquiryStatus.hidden = true;
-  enquiryOutput.value = '';
-});
