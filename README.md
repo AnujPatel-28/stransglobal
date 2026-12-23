@@ -10,9 +10,9 @@ Run `python -m http.server 8080 --directory dist --bind 127.0.0.1` and open http
 
 - Project and production branch — `stransglobal`, `main`
 - Production address — https://stransglobal.pages.dev
-- Root directory — repository root
-- Output directory — `dist`
-- No build command or dependencies are needed.
+- Deployment method — Direct Upload from the repository root
+- Production command — `npx wrangler pages deploy dist --project-name=stransglobal --branch=main`
+- No production build command or site dependencies are needed.
 
 Only files under `dist/` are website assets. Keep credentials, hosting metadata and private client documents outside the repository.
 
