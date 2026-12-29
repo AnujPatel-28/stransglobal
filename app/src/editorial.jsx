@@ -54,9 +54,9 @@ export const stories = [
   };
 const photo=(src,alt='')=><img src={'/assets/'+src+'.webp'} alt={alt} loading="lazy"/>;
 const notes=list=><div className="principles">{list.map(([title,copy],i)=><div key={title}><span>{num(i+1)}</span><div><h3>{title}</h3><p>{copy}</p></div></div>)}</div>;
-const cover=(label,title,intro,image,cta=null)=><section className="story-cover">
-  <img src={'/assets/'+image+'.webp'} alt="" fetchpriority="high"/>
-  <div className="wrap">{eyebrow(label)}<h1>{title}</h1><p>{intro}</p>{cta}</div>
+const cover=(label,title,intro,image,cta=null)=><section className="photo-split story-cover">
+  <div className="split-media"><img src={'/assets/'+image+'.webp'} alt="" fetchpriority="high"/></div>
+  <div className="split-copy">{eyebrow(label)}<h1>{title}</h1><p>{intro}</p>{cta}</div>
 </section>;
   const metrics=<div className="metrics">{[[products.length,'Products'],[categories.length,'Material groups'],[industries.length,'Industries']].map(([n,t])=><div key={t}><strong>{num(n)}</strong><span>{t}</span></div>)}</div>;
   const valueItems=[
@@ -65,7 +65,6 @@ const cover=(label,title,intro,image,cta=null)=><section className="story-cover"
     ['Keep buyers informed','We ask about packing, paperwork and destination early, so the person receiving the goods has a say in the order.']
   ];
   const values=<section className="values" aria-labelledby="values-title">
-    <div className="values-arch" aria-hidden="true"></div>
     <div className="values-track">
       <div className="wrap values-pin">
         <div className="values-intro">
@@ -152,7 +151,7 @@ export function About(){
 
 export function Quality(){
   return <>
-      {cover('Quality & documentation','Know your grade.','A product name is a starting point. Match the specification, documents and packaging to your order.','lab',<button className="button light" data-enquiry="documents">Request data sheets {icon('out')}</button>)}
+      {cover('Quality & documentation','Know your grade.','A product name is a starting point. Match the specification, documents and packaging to your order.','lab',<button className="button primary" data-enquiry="documents">Request data sheets {icon('out')}</button>)}
       <section className="wrap block tandem"><div>{eyebrow('Document guide')}<h2>Which document do you need?</h2></div>
       {notes([
         ['Technical data sheet','Use the TDS to compare properties such as appearance, particle size or concentration. Ask which values are typical and which form part of the agreed specification.'],

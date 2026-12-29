@@ -137,7 +137,7 @@ function attach(section,port){
     const exit=port?ease(-box.top/box.height):0;
     const styl=section.style;
     if(reduce.matches){
-      for(const prop of ['--open','--sail','--tilt','--drift','--tide-in','--arch'])styl.removeProperty(prop);
+      for(const prop of ['--open','--sail','--tilt','--drift','--tide-in'])styl.removeProperty(prop);
       return;
     }
     if(port){
@@ -147,7 +147,6 @@ function attach(section,port){
       styl.setProperty('--tilt',y);
     }else{
       styl.setProperty('--tide-in',enter);
-      styl.setProperty('--arch',Math.sin(enter*Math.PI));
     }
     if(!failed&&width&&height){
       try{

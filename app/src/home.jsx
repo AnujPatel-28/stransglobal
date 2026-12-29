@@ -30,37 +30,83 @@ function example(name){
   return <a key={name} href={productHref(p)}>{p.name}{icon('out')}</a>;
 }
 const highlights=[
-  ['Glass','Quartz powder, dense soda ash and feldspar'],
-  ['Paint','Calcium carbonate, kaolin and talc'],
-  ['Agriculture','Magnesium sulphate and urea phosphate'],
-  ['Pharma','Glycerine, sodium citrate and maltodextrin'],
-  ['Food','Citric acid, guar gum and modified starch'],
-  ['Detergent','Light soda ash, citric acid and cellulose'],
-  ['Water Treatment','Aluminium sulphate and ferric chloride'],
-  ['Ceramic','China clay, dolomite and feldspar']
-].map(([name,examples])=>({...sectors.find(s=>s.name===name),examples}));
+  ['Glass','Compare quartz powder and lumps by grain size and iron content.'],
+  ['Paint','Compare the particle size and brightness of calcium carbonate, kaolin and talc.'],
+  ['Agriculture','Match magnesium sulphate or urea phosphate to your fertiliser blend’s nutrient requirements.'],
+  ['Pharma','Check the required grade and documentation for glycerine, sodium citrate and maltodextrin.'],
+  ['Food','Compare citric acid grades, gums and starches by form and pack size.'],
+  ['Detergent','Compare light and dense soda ash for your powder or liquid formulation.'],
+  ['Water Treatment','Find aluminium sulphate and ferric chloride for your water treatment process.'],
+  ['Ceramic','Compare kaolin, quartz and feldspar for your ceramic body or glaze.']
+].map(([name,note])=>({...sectors.find(s=>s.name===name),note}));
 
 function Applications(){
+  const [index,setIndex]=useState(0);
+  const pointer=useRef(null);
+  const moved=useRef(false);
+  const active=highlights[index];
+  function step(n){
+    setIndex(i=>(i+n+highlights.length)%highlights.length);
+  }
+  function navigate(e){
+    if(e.altKey||e.metaKey||e.ctrlKey)return;
+    if(!['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key))return;
+    e.preventDefault();
+    const next=(index+(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1)+highlights.length)%highlights.length;
+    setIndex(next);
+    const nav=e.target.closest('.sector-list');
+    if(nav)nav.children[next].focus();
+  }
+  function press(e){
+    if(!e.isPrimary||e.button!==0)return;
+    moved.current=false;
+    pointer.current={x:e.clientX,y:e.clientY,id:e.pointerId};
+    e.currentTarget.setPointerCapture(e.pointerId);
+  }
+  function swipe(e){
+    const start=pointer.current;
+    if(!start||start.id!==e.pointerId)return;
+    pointer.current=null;
+    const dx=e.clientX-start.x;
+    if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(e.clientY-start.y)){
+      moved.current=true;
+      step(dx>0?-1:1);
+    }
+  }
   return <section id="applications" className="applications" aria-labelledby="applications-title">
-    <div className="wrap exhibition-head">
-      <h2 id="applications-title">Industries we supply<span>.</span></h2>
-      {link('/industries/','All '+sectors.length+' industries','text-link')}
-    </div>
-    <div className="exhibition" role="group" aria-label="Featured industries">
-      <button type="button" className="turn back-turn" aria-label="Previous industry">{icon('arrow')}</button>
-      <div className="lineup">
-        <canvas aria-hidden="true"/>
-        {highlights.map(s=><div key={s.slug} className="exhibit" data-slug={s.slug} data-tint={s.tint}>
-          <a href={s.href}>
-            <img loading="lazy" draggable={false} width="900" height="900" src={s.image} alt="" />
-            <span>{s.title} {icon('out')}</span>
-            <small>{s.examples}</small>
-          </a>
-          <button type="button" aria-label={'Preview '+s.title} tabIndex="-1" />
-        </div>)}
+    <div className="wrap">
+      <div className="exhibition-head">
+        <h2 id="applications-title">Industries we <em>supply.</em></h2>
+        {link('/industries/','All '+sectors.length+' industries','text-link')}
       </div>
-      <button type="button" className="turn forward-turn" aria-label="Next industry">{icon('arrow')}</button>
-      <span className="exhibition-status" aria-live="polite" aria-atomic="true" />
+      <div className="exhibition" role="group" aria-label="Featured industries" onKeyDown={navigate}>
+        <div className="lineup">
+          <a className="industry-scene" href={active.href} draggable={false}
+            onPointerDown={press} onPointerUp={swipe} onPointerCancel={()=>{pointer.current=null}}
+            onClick={e=>{if(moved.current&&e.detail)e.preventDefault();moved.current=false}}>
+            {highlights.map((s,i)=><img key={s.slug} className={index===i?'current':''}
+              src={'/assets/processes/'+s.slug+'.webp'} loading="lazy" draggable={false} alt=""/>)}
+            <div className="scene-copy" aria-live="polite" aria-atomic="true">
+              <div key={active.slug}>
+                <small>{active.items.length} products</small>
+                <h3>{active.title} {icon('out')}</h3>
+                <p>{active.note}</p>
+              </div>
+            </div>
+          </a>
+          <div className="scene-controls">
+            <button type="button" className="turn back-turn" aria-label="Previous industry" onClick={()=>step(-1)}>{icon('arrow')}</button>
+            <button type="button" className="turn forward-turn" aria-label="Next industry" onClick={()=>step(1)}>{icon('arrow')}</button>
+          </div>
+        </div>
+        <nav className="sector-list" aria-label="Industry product lists">
+          {highlights.map((s,i)=><a key={s.slug} href={s.href} data-slug={s.slug}
+            className={i===index?'featured':''} onFocus={()=>setIndex(i)}
+            onPointerEnter={e=>{if(e.pointerType==='mouse')setIndex(i)}}>
+            <span>{s.title}</span><small>{s.items.length} products</small>{icon('out')}
+          </a>)}
+        </nav>
+      </div>
     </div>
   </section>;
 }
@@ -205,8 +251,8 @@ export function Home(){
 <Applications/>
 <QualityGuide/>
 <Values/>
-<section className="feature" id="shipment" aria-labelledby="shipment-title">
-  <div className="shipment-frame" aria-hidden="true">
+<section className="photo-split feature" id="shipment" aria-labelledby="shipment-title">
+  <div className="split-media shipment-frame" aria-hidden="true">
     <div className="shipment-view">
       <div className="shipment-world">
         <img className="shipment-photo" src="/assets/freight.webp" loading="lazy" alt="" width="2022" height="778" draggable="false"/>
@@ -214,11 +260,11 @@ export function Home(){
       </div>
     </div>
   </div>
-  <div className="wrap shipment-copy">
+  <div className="split-copy shipment-copy">
     <h2 id="shipment-title">From source<br />to <em>shipment.</em></h2>
     <p>Tell us the material, quantity and destination. We’ll help you compare grades and packing options for your order.</p>
     <div className="shipment-actions">
-      <button className="button light" data-enquiry="">Request a quote {icon('out')}</button>
+      <button className="button primary" data-enquiry="">Request a quote {icon('out')}</button>
       {link('/about/','About us','text-link')}
     </div>
   </div>
@@ -232,13 +278,13 @@ export function Home(){
     <canvas className="folio" width="680" height="528" aria-hidden="true"/>
   </div>
   <div className="answers">
-    <details open><summary>How do I compare chemical grades?</summary>
+    <details open><summary>How do I compare chemical grades?{icon('chevron')}</summary>
       <p>Compare the technical data sheets against your purchase specification. {example('Soda Ash Light')} and {example('Soda Ash Dense')}, for example, differ in bulk density. For minerals, check particle size and purity.</p></details>
-    <details><summary>Can I search by Indian ITC-HS code?</summary>
+    <details><summary>Can I search by Indian ITC-HS code?{icon('chevron')}</summary>
       <p>Enter all eight digits in the <a href="/products/">product catalog</a>. The code 28365000, for example, brings up both <a href="/products/calcium-carbonate/">GCC and PCC calcium carbonate</a>. Check the grade before requesting a quote.</p></details>
-    <details><summary>What bulk packaging is available?</summary>
+    <details><summary>What bulk packaging is available?{icon('chevron')}</summary>
       <p>Packing varies by material. {example('Sodium Bicarbonate')} lists 25 kg and 50 kg packs. {example('Talc Powder')} lists 25 kg and jumbo bags, while {example('Glycerine')} lists 250 kg drums. Specify the pack size and total quantity you need.</p></details>
-    <details><summary>How do I request a quote or a safety data sheet?</summary>
+    <details><summary>How do I request a quote or a safety data sheet?{icon('chevron')}</summary>
       <p>Choose a product in the <a href="/enquiry/">enquiry form</a> and select a price quotation, a safety data sheet (SDS) or both. For pricing, include your quantity, packing and destination. Copy or download the request to send to your representative.</p></details>
   </div>
   </div>

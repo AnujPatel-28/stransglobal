@@ -31,6 +31,6 @@ const profiles = [
 export const sectors=profiles.map(([name,title,tint,art,description])=>{
   const slug=slugify(name);
   const items=products.filter(p=>p.industries.includes(name));
-  return {name,title,slug,art,tint,description,items,href:'/industries/'+slug+'/',image:'/assets/industries/'+slug+'.webp'};
+  return {name,title,slug,art,tint,description,items,href:'/industries/'+slug+'/',image:'/assets/processes/'+slug+'.webp',thumb:'/assets/processes/thumb/'+slug+'.webp'};
 });
 if(industries.length!==sectors.length || industries.some(i=>!sectors.some(s=>s.name===i))) throw Error('Industry profiles and products disagree');

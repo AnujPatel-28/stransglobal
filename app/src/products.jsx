@@ -2,15 +2,25 @@ import {useEffect,useRef,useState} from 'react';
 import {products,categories,industries,productHref,catalogCsv} from '../../dist/assets/catalog-data.js';
 import {icon,eyebrow,num,cat,catUrl,sectorUrl,imageUrl,download,link,heading,question,matches,saveDownload} from './shared.jsx';
 import {stories} from './editorial.jsx';
-function Study({p,large=false}){
-  return <div className="object" data-study={productHref(p).split('/')[2]}>
-    <img width="760" height="760" src={imageUrl(p)} alt="" loading={large?'eager':'lazy'} fetchpriority={large?'high':undefined} draggable={false}/>
-  </div>;
+function Photograph({p,large=false}){
+  const image=<img src={imageUrl(p)} width="305" height="305" alt={large?'AI-generated illustration for '+p.name:''}
+    loading={large?'eager':'lazy'} fetchpriority={large?'high':undefined} draggable={false}/>;
+  if(!large)return <div className="object">{image}</div>;
+  return <figure className="model-view">
+    <button className="object" type="button" aria-label="Magnify sample image" aria-pressed="false">
+      {image}
+      <span className="magnify" aria-hidden="true">{icon('search')}</span>
+    </button>
+    <figcaption>
+      <span>AI-generated example</span>
+      <button type="button" className="text-link" data-enquiry="photo">Request a sample photo {icon('out')}</button>
+    </figcaption>
+  </figure>;
 }
 
 function Row({p,hidden,expanded}){
   return <a className="row material" href={productHref(p)} hidden={hidden}>
-    <Study p={p}/>
+    <Photograph p={p}/>
     <strong>{p.name}</strong><span className="group-name">{cat(p).name}</span>
     {expanded&&<span className="summary">{p.description}</span>}
     <span className="hs">{p.hs||'Not listed'}</span><span className="packing">{p.packing||'On request'}</span>{icon('out')}
@@ -35,16 +45,7 @@ export function Product({product:p}){
         <div className="actions">{question()}{docs}</div>
         {p.dg?<p className="note">DG screening is preliminary. Confirm the current safety data sheet and transport classification before shipping.</p>:null}
       </div>
-      <figure className="model-view">
-        <Study p={p} large/>
-        <figcaption>
-          <span className="model-label">Material illustration</span>
-          <div className="rotate-tools" hidden>
-            <button type="button" data-spin="" aria-label="Pause rotation" title="Pause rotation"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
-            <button type="button" data-reset="" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
-          </div>
-        </figcaption>
-      </figure>
+      <Photograph p={p} large/>
     </div>
     <div className="use-notes">
       <section><h2>Industries{applications?' & uses':''}</h2>
@@ -101,7 +102,7 @@ export function Directory({title,description,items=products,category,family,sect
   </label>;
   const layouts={grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',list:'M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12'};
   return <>
-    {catalog&&<div className="catalog-cover"><div className="wrap"><h1>Product catalog</h1>{finder}</div></div>}
+    {catalog&&<div className="photo-split catalog-cover"><div className="split-media"><img src="/assets/journal-calcite.webp" alt=""/></div><div className="split-copy"><h1>Product catalog</h1>{finder}</div></div>}
     <section id="materials" className={'wrap block listing directory '+(catalog?'primary-catalog':'subset')+(grid?' grid':'')+(compact?' short-selection':'')}>
       {sector?<h2>{items.length===1?'Material':'Products'} for {sector.title.toLowerCase()}</h2>:!catalog&&<>
         <a href="/products/" className="back">{icon('arrow')}All products</a>
@@ -125,6 +126,7 @@ export function Directory({title,description,items=products,category,family,sect
         <div className="views">{Object.entries(layouts).map(([id,d])=><button key={id} data-layout={id} aria-pressed={grid===(id==='grid')} aria-label={id==='grid'?'Grid view':'List view'} onClick={()=>view(id)}>
           <svg viewBox="0 0 24 24"><path d={d}/></svg></button>)}</div>
       </div></div>
+      {shown.length>0&&<p className="photo-disclosure">AI-generated examples. Request a current sample photo on the product page.</p>}
       <div className="row labels"><span>Product</span><span>Category</span><span>HS code</span><span>Packing</span></div>
       <div id="rows">{items.map(p=><Row key={p.name} p={p} expanded={compact} hidden={!shown.includes(p)}/>)}</div>
       <p id="empty" hidden={!!shown.length}>No products match. Try a shorter name or clear the filters.</p>

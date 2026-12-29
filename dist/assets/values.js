@@ -32,7 +32,6 @@ export function values(section,motion){
     const box=section.getBoundingClientRect(),art=figure.getBoundingClientRect();
     const enter=motion.matches?1:ease(clamp((innerHeight-box.top)/Math.min(innerHeight*.91,box.height*.95)));
     const exit=motion.matches?0:ease(clamp(-art.bottom/art.height+1));
-    section.style.setProperty('--arch',Math.sin(Math.PI*enter));
     section.style.setProperty('--arrive',enter);
     if(!scene||motion.matches||!art.width)return;
     const k=1-Math.exp(-Math.min(64,now-last)/108);

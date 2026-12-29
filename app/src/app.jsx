@@ -38,7 +38,7 @@ export function App({route}){
     import(document.body.dataset.enquiryScript);
     if(path==='/')import(document.body.dataset.gallery);
     if(path==='/'||path==='/about/')import('/assets/values.js');
-    if(path.startsWith('/products/')||props.sector)import('/assets/exhibit.js');
+    if(path.startsWith('/products/')||props.sector)import(document.body.dataset.exhibit);
     return mountTides();
   },[path]);
   return <>

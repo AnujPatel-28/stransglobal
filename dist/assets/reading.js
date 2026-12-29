@@ -91,7 +91,6 @@ export function reading(motion){
     if(visible.has(journal)||still){
       const arrival=still?1:smooth((innerHeight-start)/(innerHeight*.64));
       journal.style.setProperty('--arrival',arrival);
-      journal.style.setProperty('--curve',Math.sin(arrival*Math.PI));
       const small=innerWidth<=760;
       const positions=small?books.map(book=>book.getBoundingClientRect()):[];
       const exit=still?0:smooth(-range.top/range.height);

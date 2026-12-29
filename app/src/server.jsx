@@ -55,7 +55,7 @@ ${data?'<script type="application/ld+json">'+JSON.stringify(data).replaceAll('<'
 ${home||industries?'<script defer src="/assets/lenis.min.js"></script>':''}
 <script type="module" src="${asset('app.js')}"></script>
 </head>
-<body id="top" data-enquiry-script="${asset('enquiry.js')}" class="${home?'home':'inner'}"${home?' data-gallery="'+asset('gallery.js')+'" data-studio="'+asset('industry-studio.js')+'"':''}>
+<body id="top" data-exhibit="${asset('exhibit.js')}" data-enquiry-script="${asset('enquiry.js')}" class="${home?'home':'inner'}"${home?' data-gallery="'+asset('gallery.js')+'" data-studio="'+asset('industry-studio.js')+'"':''}>
 <div id="root">${renderToString(<App route={route}/>)}</div>
 </body></html>
 `;

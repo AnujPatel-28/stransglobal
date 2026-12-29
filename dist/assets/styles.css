@@ -68,8 +68,7 @@ h1>span{color:var(--accent)}
 .second{inset:17% -8%;transform:rotate(-37deg);border-color:#915e6726}
 .second:before,.second:after{display:none}
 .block{padding-block:clamp(70px,7vw,140px)}
-.eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:20px}
-.eyebrow:before{content:'';width:30px;height:1px;background:currentColor}
+.eyebrow{margin-bottom:20px}
 .section-head{gap:18px;flex-wrap:wrap;margin-bottom:clamp(30px,3.2vw,60px)}
 .collections,.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2vw}
 .collection div{overflow:hidden;aspect-ratio:1.07}
@@ -78,9 +77,28 @@ h1>span{color:var(--accent)}
 .collection:hover img{transform:scale(1.06)}
 .collection h3,.steps h3{margin:24px 0 14px}
 .collection p,.steps p{font-size:clamp(15px,1.1vw,19px)}
-.feature{background:linear-gradient(90deg,#23081ba6,transparent),url(warehouse.webp) center 55%/cover;color:white;padding:8vw 0}
-.feature .eyebrow,footer .eyebrow{color:var(--sg-highlight)}
-.feature .button{margin-top:36px}
+footer .eyebrow{color:var(--sg-highlight)}
+/* Keep type on ivory at every breakpoint, with a separate crop for the photograph. */
+.photo-split{
+  --ivory:#f3eee7;
+  position:relative;isolation:isolate;overflow:clip;background:var(--ivory);
+  display:grid;grid-template-columns:50% 50%;
+}
+.split-copy{
+  grid-area:1/1;align-self:center;min-width:0;
+  margin-left:max(11%,calc(100% - 840px));margin-right:8%;
+  padding-block:clamp(52px,5.5vw,104px);
+}
+.split-media{grid-area:1/2;position:relative;overflow:hidden;pointer-events:none}
+.split-media>img{position:absolute;inset:0;height:100%;object-fit:cover}
+@media(max-width:1040px){
+  .split-copy{margin-left:9%}
+}
+@media(max-width:760px){
+  .photo-split{grid-template-columns:100%}
+  .split-copy{margin-inline:5.5%;padding-block:36px}
+  .split-media{grid-area:2/1;height:clamp(206px,61vw,350px)}
+}
 .sectors{display:grid;grid-template-columns:1fr 1fr;column-gap:6vw}
 .sectors a{padding:1.25em 0;border-top:1px solid var(--line);font-size:clamp(19px,1.8vw,34px);letter-spacing:-.035em;gap:12px}
 .sectors a:hover,.row:hover,.back:hover{color:var(--accent)}
@@ -188,7 +206,6 @@ input[type=checkbox]{width:17px;height:17px;margin:0;cursor:pointer}
   .steps,.split,.about{row-gap:28px}
   .about .eyebrow{margin:0}
   .split img{min-height:auto}
-  .feature{padding:64px 0}
   .collections{gap:26px 16px}
   .collection div{aspect-ratio:1}
   .collection h3{font-size:clamp(20px,5.3vw,28px);margin:14px 0 8px}

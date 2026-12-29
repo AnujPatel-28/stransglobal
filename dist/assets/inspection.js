@@ -41,7 +41,6 @@ export function inspection(section,motion){
     const entry=motion.matches?1:ease((innerHeight-box.top)/(.97*innerHeight));
     const trail=motion.matches?0:ease(-box.top/(box.height*.84));
     section.style.setProperty('--entry',entry);
-    section.style.setProperty('--fold',Math.sin(Math.PI*entry));
     section.style.setProperty('--trail',trail);
     if(!studio||motion.matches||!size.width)return;
     const amount=1-Math.exp(-Math.min(65,now-previous)/95);

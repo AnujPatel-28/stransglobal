@@ -52,7 +52,6 @@ function measure(){
   journey=clamp((h-section.top)/(h+section.height));
   const rise=paused?1:smooth(0,1,1-section.top/h);
   company.style.setProperty('--rise',rise);
-  company.style.setProperty('--arch',paused?0:Math.sin(Math.PI*rise));
   const pin=compact.matches?stage.height:0;
   const focus=(h+pin)/2;
   showHero=top.bottom>0 && top.top<h;
@@ -184,8 +183,8 @@ inspection(get('#quality'),prefersStill);
 values(get('#values'),prefersStill);
 setMotion(prefersStill.matches);
 
-// The enhanced industry gallery changes the height above these deep links.
-const destination=get('#shipment:target, #insights:target, #questions:target, #footer:target');
+// Align direct links after fonts and the interactive layout have settled.
+const destination=get('#applications:target, #shipment:target, #insights:target, #questions:target, #footer:target');
 if(destination && performance.getEntriesByType('navigation')[0]?.type==='navigate'){
   const cancel=new AbortController();
   for(const type of ['wheel','pointerdown','keydown','touchstart']){

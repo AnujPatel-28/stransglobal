@@ -134,7 +134,12 @@ function saveDownload(contents, type, filename) {
   byId('year').textContent = new Date().getFullYear();
 
   for (const trigger of document.querySelectorAll('[data-enquiry]')) {
-    trigger.addEventListener('click', () => openEnquiry(trigger.dataset.enquiry === 'documents', '', trigger.dataset.document));
+    trigger.addEventListener('click', () => {
+      openEnquiry(trigger.dataset.enquiry === 'documents', '', trigger.dataset.document);
+      if(trigger.dataset.enquiry==='photo'){
+        enquiryForm.elements.notes.value='Please include a recent photo of this material and its packaging with your quotation.';
+      }
+    });
   }
 }
 

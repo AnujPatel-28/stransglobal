@@ -3,7 +3,8 @@ export const num=n=>String(n).padStart(2,'0');
 export const cat=p=>categories.find(c=>c.id===p.category);
 export const catUrl=c=>'/products/'+c.id+'/';
 export const sectorUrl=s=>'/industries/'+slugify(s)+'/';
-export const imageUrl=p=>'/assets/materials/'+productHref(p).split('/')[2]+'.webp';
+import {samples} from './photos.js';
+export const imageUrl=p=>'/assets/samples/'+samples[p.name]+'.webp';
 const icons = {
   arrow:'M4 12h16m-7-7 7 7-7 7',
   out:'M5 19 19 5M5 5h14v14',

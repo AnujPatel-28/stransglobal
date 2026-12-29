@@ -51,26 +51,28 @@ See [homepage content priorities](review/homepage-seo.md) for next steps.
 - `/careers/` describes areas of work and links to the careers topic on `/contact/`.
 - `/contact/` prepares general, export, supplier and career messages for copying or download. It does not submit personal details to a backend.
 - `/enquiry/` uses the same quote form as the product dialog. The quick enquiry in the footer carries the product name into the quote dialog.
-- `/products/` offers a visual grid and a comparison list. The view preference is stored for the current tab. Each product has an original 3D illustration. The shapes and colours are artistic interpretations and do not specify physical appearance or molecular structure.
+- `/products/` offers a visual grid and a comparison list. The view preference is stored for the current tab. The catalog uses labeled AI-generated examples and links to a draft request for a current photo.
 
 Company pages, shared navigation and footer styles live in `dist/assets/edition.css`.
 
 ## Industry artwork
 
-The homepage industry gallery at `/#applications` features eight entries selected in `app/src/home.jsx`. The gallery uses `dist/assets/exhibition.js` for gestures and scroll positions. It loads the Three.js studio from `app/src/sculptures.js` as the section approaches. The same poses place the images and links when WebGL is unavailable. Reduced motion keeps the stills and lets visitors change the selection manually.
+The homepage industry section at `/#applications` features eight industries. The React gallery in `app/src/home.jsx` supports links, pointer previews, arrow keys and touch. Its photos are documented in [Industry photography](scripts/industry-photography.md). Product counts come from the same records as the industry pages.
 
 The homepage quality guide at `/#quality` uses `dist/assets/inspection.js` to animate the illustrated sheets in `app/src/quality-studio.js`. The illustration uses abstract marks with no product measurements or batch results. Run `node app/render-quality.cjs` after rebuilding the studio to update the three stills for reduced motion or unavailable WebGL. The request button opens a draft for the chosen document. A certificate of analysis is requested subject to availability.
 
-Every industry in the product records has a profile in `app/src/sectors.js`. `app/src/industries.jsx` renders the searchable directory, featured sculpture, buying notes and product links. The directory accepts both product and industry names.
+Every industry in the product records has a profile in `app/src/sectors.js`. `app/src/industries.jsx` renders the searchable directory, featured photography, buying notes and product links. The directory accepts both product and industry names.
 
-The original three-dimensional illustrations use Three.js geometry in `app/src/sculptures.js`. The separate studio bundle loads only when the scene is visible and motion is enabled. The prerendered image also supports devices without WebGL. Rebuild stills with `npm run render --prefix app` after installing Playwright Chromium or setting `CHROMIUM_PATH`. Pass individual slugs after `--` to update just those images. Then run the build and tests again.
+Industry hero photographs live in `dist/assets/processes/`. The index and next-industry links use small matching images from the `thumb/` subfolder. [Photo credits](scripts/industry-photography.md) include source links for all 23 sectors. The homepage also uses eight of these photographs. The legacy sculpture renderer is no longer used for industry pages.
 
-## Product illustrations
+## Company globe
 
 The homepage introduction at `/#company` draws a draggable globe using `dist/assets/globe.js`. The arcs illustrate sourcing, without assigning customers or shipping destinations. To refresh the reduced-motion and no-script image, run `node app/render-globe.cjs` with the same Chromium setup. The coastline intervals in `dist/assets/coastlines.json` come from Natural Earth via world-atlas 2.0.2 (see `dist/assets/world-atlas-LICENSE.txt`). Recreate them if needed with `node app/coastlines.cjs path/to/land-50m.json` using the file from that package. Run the site build after editing the globe or gallery scripts to refresh the versioned gallery bundle.
 
-The gallery and product layouts live in `dist/assets/materials.css`. Each permanent product slug has an entry in `dist/assets/studies.js` for the geometry, colour and form of its illustration. `dist/assets/exhibit.js` uses the WebGL renderer in `dist/assets/studio.js` for product previews and the interactive viewer. Stills are served even without WebGL or JavaScript.
+## Product images
 
-To rebuild the WebP files in `dist/assets/materials/`, use the dependencies installed in `app` and a local Chromium browser. Set `CHROMIUM_PATH` if your Chromium executable is outside the Playwright cache. Run `node scripts/render-materials.cjs` for all products or pass selected slugs, for example `node scripts/render-materials.cjs quartz-powder`. Rebuild the HTML and run the verifier after adding a product. It checks that each record has its own render and that the gallery and detail page agree.
+The 106 products use 48 AI-generated WebP samples in `dist/assets/samples/`. Similar grades share examples. The mapping in `app/src/photos.js` is keyed by exact product name. The catalog and detail pages use the same file. These examples do not establish grade, purity or inventory. The photo request action prepopulates the existing quotation draft without sending it.
+
+The gallery styling lives in `dist/assets/materials.css`. The viewer in `dist/assets/exhibit.js` supports touch, keyboard and mouse zoom, plus shared transitions where supported. When approved photos arrive, use new filenames, confirm grade and permissions, and update the labels for those specific products. Run the build and verifier after changing the mapping.
 
 Before launch, obtain approved sales and office information, verified certifications and any real vacancies or events. The generated laboratory scene is illustrative. No people, company history, facilities or contact details from the reference site are attributed to Strans Global.

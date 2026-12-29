@@ -1,0 +1,27 @@
+# Industry photography
+
+These are editorial examples of industrial processes and uses. They do not identify Strans Global premises, staff or customers. Each source page listed these photographs as free to use under the [Unsplash License](https://unsplash.com/license). Files in `dist/assets/processes/` are resized WebP copies.
+
+- glass — [Tim Mossholder](https://unsplash.com/photos/glassblower-holds-molten-glass-in-workshop-b6Dz02hSRv0)
+- paint — [Keiron Crasktellanos](https://unsplash.com/photos/assorted-color-paints-cnLY9WFR2JI)
+- agriculture — [Bernd 📷 Dittrich](https://unsplash.com/photos/an-aerial-view-of-a-farm-field-with-a-tractor--HJIdwdWZoM)
+- pharma — [Etactics Inc](https://unsplash.com/photos/a-group-of-white-pills-vJ6HCZsx4ZE)
+- food — [Victor Rodríguez Iglesias](https://unsplash.com/photos/a-person-kneading-dough-on-top-of-a-counter-zTG8dSz10tQ)
+- detergent — [Daniele Levis Pelusi](https://unsplash.com/photos/closeup-photography-of-water-bubbles-tL_IIeMc5Xo)
+- water-treatment — [Ivan Bandura](https://unsplash.com/photos/water-treatment-tanks-from-above-6wSevhW1Dzc)
+- ceramic — [Alexandra Slo](https://unsplash.com/photos/a-person-holding-a-potters-hands-on-a-potters-wheel-Fc-JPZhE5nk)
+- chemical — [Hazel J](https://unsplash.com/photos/vast-industrial-complex-with-pipes-tanks-and-buildings-9KeG7W4cI5U)
+- coating — [Niko Caelis](https://unsplash.com/photos/hand-painting-metal-with-spray-gun-1kS9TZyqqUM)
+- construction — [Nihar Reddy Jangam](https://unsplash.com/photos/construction-workers-pouring-and-leveling-concrete-VHPFxU6eqto)
+- drilling — [Natalia Grela](https://unsplash.com/photos/a-drilling-rig-in-the-middle-of-a-field-laDsdizvnIs)
+- feed — [Ahmed Muaz Atik](https://unsplash.com/photos/cows-eating-feed-in-a-barn-xnFNYGUV1NQ)
+- foundry — [Morteza Mohammadi](https://unsplash.com/photos/a-large-piece-of-metal-being-poured-onto-a-machine-ZLzkwU49BdY)
+- industrial — [Dave Meckler](https://unsplash.com/photos/industrial-pipes-and-machinery-in-a-factory-xYeGSXRhV80)
+- oil-gas — [LEONARDO BENITEZ](https://unsplash.com/photos/offshore-oil-rig-platform-in-the-ocean-wUtrVs02uqA)
+- paper — [Prachi sharma](https://unsplash.com/photos/a-roll-of-white-paper-sitting-on-top-of-a-machine-M-OC9xaSn88)
+- personal-care — [ibnu ihza](https://unsplash.com/photos/skincare-serums-and-leaves-on-a-neutral-background-_e68kz8xKi8)
+- plastic — [Jay Bhadreshwara](https://unsplash.com/photos/a-man-in-a-factory-working-on-a-machine-lux0psvZGLU)
+- rubber — [Lallaoke](https://unsplash.com/photos/a-close-up-of-a-tire-on-a-vehicle-Q_pGbxYnhoc)
+- textile — [Bergstrand Consultancy](https://unsplash.com/photos/industrial-looms-with-large-spool-of-white-thread-74OQUbEPKso)
+- tiles — [Evan Marvell](https://unsplash.com/photos/terracotta-tiles-with-dark-grout-tbiYGHWPVpQ)
+- toothpaste — [William Warby](https://unsplash.com/photos/white-blue-and-green-toothbrush-with-blue-toothpaste-oZKmP9VdvB0)
