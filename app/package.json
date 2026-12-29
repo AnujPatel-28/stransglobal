@@ -1,0 +1,20 @@
+{
+  "name": "strans-global-site",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node ../scripts/verify.cjs",
+    "render": "node render-industries.cjs",
+    "test:browser": "node check.cjs"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright-core": "^1.55.0",
+    "sharp": "^0.34.5"
+  }
+}

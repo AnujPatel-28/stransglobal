@@ -1,232 +1,27 @@
 <!doctype html>
-<!-- Strans Global | A sourcing desk for buyers who know a material, code or industry.
-     Use the Rosette kit's plum, copper and linen with actual vector artwork.
-     Keep product search visible ahead of the photographic introduction.
-     Use one shared catalogue and enquiry draft across all entry points.
-     Check the desktop and mobile journeys through export and enquiry. -->
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Find industrial chemicals and ingredients by product, category, industry or HS code. Browse the Strans Global catalog and prepare a sourcing enquiry.">
-  <meta name="theme-color" content="#412137">
-  <title>Strans Global | Industrial Chemicals &amp; Ingredients</title>
-  <link rel="icon" href="assets/favicon.ico">
-  <link rel="preload" href="assets/Playfair.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/styles.css">
-  <script src="assets/catalog-data.js" defer></script>
-  <script src="assets/enquiry.js" defer></script>
-  <script src="assets/catalog.js" defer></script>
+<meta charset="utf-8">
+<style>@view-transition{navigation:auto}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Browse industrial chemicals and minerals by grade, application or HS code. Compare bulk packing options and prepare a quote or data sheet request.">
+<meta name="theme-color" content="#faf7f3">
+<title>Industrial Chemicals &amp; Minerals Supplier | Strans Global</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Strans Global">
+<meta property="og:title" content="Industrial Chemicals &amp; Minerals Supplier | Strans Global">
+<meta property="og:description" content="Browse industrial chemicals and minerals by grade, application or HS code. Compare bulk packing options and prepare a quote or data sheet request.">
+<link rel="icon" href="/assets/favicon.ico">
+<link rel="preload" href="/assets/Playfair.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" as="image" href="/assets/quartz.webp">
+<link rel="stylesheet" href="/assets/styles.css?v=33dc9df0ae82">
+<link rel="stylesheet" href="/assets/products.css?v=e9ee55703d89">
+<link rel="stylesheet" href="/assets/edition.css?v=60942c10c2c1">
+<link rel="stylesheet" href="/assets/home.css?v=4c0d48d17ef2">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"/#company","name":"Strans Global","url":"/","logo":"/assets/primary.svg","description":"Browse industrial chemicals and minerals by grade, application or HS code. Compare bulk packing options and prepare a quote or data sheet request."},{"@type":"WebSite","name":"Strans Global","url":"/","publisher":{"@id":"/#company"},"inLanguage":"en"}]}</script>
+<script defer src="/assets/lenis.min.js"></script>
+<script type="module" src="/assets/app.js?v=92294d83f558"></script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></symbol>
-    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
-    <symbol id="file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></symbol>
-    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-  </svg>
-  <header id="top">
-    <div class="shell mast">
-      <a class="wordmark" href="#top"><img src="assets/primary.svg" alt="Strans Global home"></a>
-      <form id="quick-search" role="search" aria-label="Search the entire catalog">
-        <input id="hero-search" type="search" aria-label="Product name, HS code or keyword" placeholder="Search by product name, HS code or keyword" autocomplete="off" aria-controls="suggestions">
-        <button aria-label="Search catalog"><svg><use href="#search"/></svg></button>
-        <div id="suggestions" hidden></div>
-      </form>
-      <button class="button primary" data-enquiry><svg><use href="#file"/></svg>Request a quote</button>
-      <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="main-nav"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
-    </div>
-    <div class="nav-wrap">
-      <nav class="shell" id="main-nav" aria-label="Main">
-        <div class="drop">
-          <button aria-controls="cat-nav" aria-expanded="false">Product categories <svg><use href="#chevron"/></svg></button>
-          <div id="cat-nav" class="submenu" hidden></div>
-        </div>
-        <div class="drop">
-          <button aria-controls="ind-nav" aria-expanded="false">Industries <svg><use href="#chevron"/></svg></button>
-          <div id="ind-nav" class="submenu" hidden></div>
-        </div>
-        <a href="#products" data-all>Product catalog</a>
-        <a href="#about">About us</a>
-        <a href="#contact">Contact</a>
-        <button id="download-all"><svg><use href="#download"/></svg>Download catalog</button>
-      </nav>
-    </div>
-  </header>
-  <main id="main">
-    <section class="hero" aria-label="Sourcing highlights" aria-roledescription="carousel">
-      <article class="slide freight">
-        <img src="assets/freight.webp" fetchpriority="high" alt="">
-        <div class="shell">
-          <h1>Industrial chemicals<br>&amp; ingredients</h1>
-          <p>Find raw materials for manufacturing and distribution. Search the catalog by product, industry or HS code.</p>
-          <a class="button light" href="#products" data-all>Explore products</a>
-        </div>
-      </article>
-      <article class="slide port" hidden>
-        <img src="assets/terminal.webp" alt="">
-        <div class="shell">
-          <h2>Find materials<br>for your industry</h2>
-          <p>Explore products for food, manufacturing, water treatment and other industries.</p>
-          <a class="button light" href="#industries">Browse industries</a>
-        </div>
-      </article>
-      <article class="slide lab" hidden>
-        <img src="assets/lab.webp" alt="">
-        <div class="shell">
-          <h2>Check the grade<br>before you order</h2>
-          <p>Ask for the technical data sheet, safety data sheet and packaging options for the material you need.</p>
-          <button class="button light" data-enquiry>Request a quote</button>
-        </div>
-      </article>
-      <div class="shell controls">
-        <div class="markers">
-          <button aria-label="Show products" aria-pressed="true"></button>
-          <button aria-label="Show industries" aria-pressed="false"></button>
-          <button aria-label="Show enquiry" aria-pressed="false"></button>
-        </div>
-        <button class="prev" aria-label="Previous slide"><svg><use href="#chevron"/></svg></button>
-        <button class="next" aria-label="Next slide"><svg><use href="#chevron"/></svg></button>
-        <span id="slide-status" class="sr" role="status"></span>
-      </div>
-    </section>
-    <section class="section shell" id="categories">
-      <div class="section-heading"><h2>Product categories</h2><a class="text-button" href="products/">View all products</a></div>
-      <div id="category-grid"></div>
-    </section>
-    <section id="industries">
-      <div class="shell section"><h2>Browse by industry</h2><div id="industry-grid"></div></div>
-    </section>
-    <section id="products">
-      <div class="section shell">
-        <div class="section-heading">
-          <h2 id="catalog-title" tabindex="-1">Product catalog</h2>
-          <div class="catalog-actions">
-            <a class="text-button" href="products/">Browse all products</a>
-            <button class="button outline" id="download-catalog"><svg><use href="#download"/></svg>Download results</button>
-          </div>
-        </div>
-        <div class="catalog-filters" role="search" aria-label="Filter products">
-          <label>Product or HS code<input id="catalog-search" type="search" placeholder="Search products"></label>
-          <label>Category<select id="category-filter"><option value="">All categories</option></select></label>
-          <label>Industry<select id="industry-filter"><option value="">All industries</option></select></label>
-          <label class="checkbox-label"><input type="checkbox" id="code-filter">With HS code</label>
-        </div>
-        <div class="results-bar">
-          <p id="result-count" role="status"></p>
-          <button id="reset-filters" class="text-button" hidden>Clear filters</button>
-        </div>
-        <div id="table-wrap">
-          <table>
-            <thead><tr><th scope="col">Product</th><th scope="col">Industry / customers</th><th scope="col">HS code</th></tr></thead>
-            <tbody id="product-rows"></tbody>
-          </table>
-        </div>
-        <div class="empty-state" id="empty-state" hidden>
-          <h3>No matching products</h3>
-          <p>Try a different name or HS code, or clear the filters.</p>
-        </div>
-        <div class="pagination" aria-label="Catalog pages" id="pagination" hidden>
-          <button class="button outline" id="previous-page">Previous</button>
-          <span id="page-number"></span>
-          <button class="button outline" id="next-page">Next</button>
-        </div>
-      </div>
-    </section>
-    <section id="about">
-      <div class="shell section">
-        <img src="assets/warehouse.webp" width="1200" height="800" alt="Sealed drums and bulk containers in a warehouse aisle" loading="lazy">
-        <div>
-          <h2>About Strans Global</h2>
-          <p>Strans Global sources industrial chemicals and ingredients for manufacturers and distributors. Our range includes chemical salts, minerals, food additives and polymers.</p>
-          <p>For international orders, the grade, pack size and delivery destination all affect the quote. Tell us what your production process requires and where the material needs to go.</p>
-          <button class="button primary" data-enquiry>Request a quote</button>
-        </div>
-      </div>
-    </section>
-    <section id="why" class="shell section" aria-labelledby="why-title">
-      <h2 id="why-title">Why source with Strans Global?</h2>
-      <div class="benefits">
-        <div>
-          <h3>Find the right material</h3>
-          <p>Browse materials by category or industry. Search by an alternate name or abbreviation, such as CMC, to find a match.</p>
-          <a href="#categories" class="text-button">Browse categories</a>
-        </div>
-        <div>
-          <h3>Check trade details</h3>
-          <p>Filter by HS code where available. Download your selection as a CSV file to review with your purchasing team.</p>
-          <a href="#products" data-all class="text-button">Compare products</a>
-        </div>
-        <div>
-          <h3>Specify what you need</h3>
-          <p>Include grade, quantity, packaging and destination in one request. Ask for technical and safety data sheets at the same time.</p>
-          <button class="text-button" data-enquiry>Request a quote</button>
-        </div>
-      </div>
-    </section>
-  </main>
-  <footer id="contact">
-    <div class="shell footer-inner">
-      <div class="footer-brand">
-        <a class="wordmark" href="#top"><img src="assets/reverse.svg" alt="Strans Global home"></a>
-        <p>Industrial chemicals &amp; ingredients<br>Import &amp; export</p>
-      </div>
-      <nav aria-label="Catalog links">
-        <strong>Products</strong>
-        <a href="#categories">Product categories</a>
-        <a href="#industries">Industries</a>
-        <a href="#products" data-all>Product catalog</a>
-      </nav>
-      <nav aria-label="Company links">
-        <strong>Company</strong>
-        <a href="#about">About us</a>
-        <a href="#why">Why Strans Global</a>
-      </nav>
-      <div class="sales">
-        <strong>Sales enquiries</strong>
-        <button data-enquiry>Request a quote</button>
-        <address id="sales-contact">
-          <span>[Sales email]</span>
-          <span>[Business phone]</span>
-          <span>[Office address]</span>
-        </address>
-      </div>
-    </div>
-    <div class="shell legal"><span>© <span id="year"></span> Strans Global</span><a href="#top">Back to top</a></div>
-  </footer>
-  <dialog id="enquiry-dialog" aria-labelledby="enquiry-title">
-    <div class="dialog-content">
-      <form method="dialog" class="dialog-close"><button type="submit" aria-label="Close enquiry">×</button></form>
-      <h2 id="enquiry-title">Prepare a quote request</h2>
-      <p class="enquiry-help">Copy or download your request to send to sales. Nothing is sent automatically.</p>
-      <form id="enquiry-form" class="enquiry-form" data-sales-email="">
-        <label>Product<input name="product" id="enquiry-product" list="product-options" required></label>
-        <datalist id="product-options"></datalist>
-        <div class="form-pair" id="order-details">
-          <label>Quantity <span>(optional)</span><input name="quantity" placeholder="e.g. 1,000 kg"></label>
-          <label>Destination <span>(optional)</span><input name="destination"></label>
-        </div>
-        <div class="form-pair">
-          <label>Packaging <span>(optional)</span><input name="packaging" placeholder="Pack type and size"></label>
-          <label>Reply email <span>(optional)</span><input type="email" autocomplete="email" name="replyEmail"></label>
-        </div>
-        <label>Grade or specifications <span>(optional)</span><textarea name="notes" rows="2"></textarea></label>
-        <fieldset>
-          <legend>Include in your request</legend>
-          <label><input type="checkbox" name="pricing" checked>Price quotation</label>
-          <label><input type="checkbox" name="documents" value="TDS">Technical data sheet (TDS)</label>
-          <label><input type="checkbox" name="documents" value="SDS">Safety data sheet (SDS)</label>
-        </fieldset>
-        <button type="submit" class="button primary" id="enquiry-email" value="email" hidden>Open email draft</button>
-        <div class="form-actions">
-          <button class="button primary" type="submit" value="copy">Copy request</button>
-          <button class="button outline" type="submit" value="download">Download request</button>
-        </div>
-        <p id="enquiry-status" role="status" hidden></p>
-        <textarea id="enquiry-output" aria-label="Prepared enquiry" rows="5" readonly hidden></textarea>
-      </form>
-    </div>
-  </dialog>
-</body>
-</html>
+<body id="top" data-enquiry-script="/assets/enquiry.js?v=ca2ef9228ab9" class="home" data-gallery="/assets/gallery.js?v=c35e2408eb2b" data-studio="/assets/industry-studio.js?v=7c24d1702f40">
+<div id="root"><a class="skip" href="#main">Skip to content</a><header><div class="wrap mast"><a href="/" class="logo"><img src="/assets/primary.svg" alt="Strans Global home"/></a><nav id="nav" aria-label="Main"><div class="drop"><button id="show-products" aria-controls="product-menu" aria-expanded="false">Products<!-- --> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><div id="product-menu" hidden=""><a href="/products/">All products <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a><a href="/products/minerals/">Minerals<!-- --> <small>13</small></a><a href="/products/inorganic/">Inorganic<!-- --> <small>44</small></a><a href="/products/organic/">Organic<!-- --> <small>42</small></a><a href="/products/specialty/">Specialty<!-- --> <small>07</small></a></div></div><a href="/industries/">Industries</a><a href="/quality/">Quality</a><a href="/insights/">Insights</a><div class="drop"><button id="show-company" aria-controls="company-menu" aria-expanded="false">Company<!-- --> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><div id="company-menu" hidden=""><a href="/about/">About us<!-- --> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a><a href="/careers/">Careers<!-- --> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a><a href="/contact/">Contact us<!-- --> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a></div></div><button class="button primary" data-enquiry="">Request a quote<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></button></nav><div class="tools"><button id="show-search" aria-label="Search products"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5"></path></svg></button><button class="button primary" data-enquiry="">Request a quote<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></button><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"></path></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"></path></svg></button></div></div></header><dialog id="search-dialog" aria-label="Search products"><form action="/products/" class="search-bar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5"></path></svg><input type="search" id="quick" name="q" aria-label="Search catalog" placeholder="Search products, industries or HS codes" autoComplete="off" value=""/><button type="button" aria-label="Close search"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"></path></svg></button></form><div id="suggestions"><small>Featured products</small><a href="/products/calcium-carbonate-gcc/">Calcium Carbonate GCC<small>28365000</small></a><a href="/products/citric-acid-monohydrate/">Citric Acid Monohydrate<small>29181400</small></a><a href="/products/quartz-powder/">Quartz Powder<small>25061020</small></a><a href="/products/soda-ash-dense/">Soda Ash Dense<small>28362010</small></a><a href="/products/">View all products →</a></div></dialog><main id="main"><section class="hero" aria-label="Material collections" data-slide="0" data-direction="1"><div class="wrap stage"><div class="intro"><h1>The right grade<br/>for your <em>process.</em></h1><p>We source industrial chemicals, minerals and specialty ingredients to your specifications, from sample to bulk supply.</p><div class="actions"><a class="button primary" href="/products/">Explore products<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a><a class="text-link" href="/catalog.csv" download=""><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"></path></svg>Download catalog</a></div></div><div class="showcase"><div class="specimen"><img src="/assets/quartz.webp" alt="" draggable="false" class="study visible" fetchpriority="high"/><img src="/assets/inorganic.webp" alt="" draggable="false" class="study" fetchpriority="low"/><img src="/assets/organic.webp" alt="" draggable="false" class="study" fetchpriority="low"/><canvas id="satellites" aria-hidden="true"></canvas></div></div><div class="hero-base"><a class="scroll" href="#collections"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"></path></svg></i>Explore the range</a><div class="controller" role="group" aria-label="Featured materials"><button aria-label="Previous material"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></button><a class="caption" href="/products/minerals/" aria-live="polite" aria-atomic="true"><strong>Minerals<!-- --> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></strong></a><button aria-label="Next material"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></button></div></div></div></section><section id="collections" aria-label="Product categories"><div class="atlas wrap"><div class="sculpture"><div class="visual"><img src="/assets/range/minerals.webp" loading="lazy" class="still active" alt=""/><img src="/assets/range/inorganic.webp" loading="lazy" class="still" alt=""/><img src="/assets/range/organic.webp" loading="lazy" class="still" alt=""/><img src="/assets/range/specialty.webp" loading="lazy" class="still" alt=""/><canvas aria-hidden="true" id="model"></canvas></div><a class="skip-range" href="#applications">Skip to industries <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"></path></svg></a></div><div class="chapters"><article id="range-minerals" class="chapter" tabindex="-1"><div><h2>Minerals</h2><p>Glass and ceramic producers buy quartz as powder or lumps. For a closer match, specify the grain size, silica content and iron limit in your enquiry.</p><div class="examples"><a href="/products/quartz-powder/">Quartz Powder<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a><a href="/products/quartz-lumps/">Quartz Lumps<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a><a href="/products/kaolin-ceramic-grade/">Kaolin Ceramic Grade<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a></div><a class="button light" href="/products/minerals/">Browse 13 products<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a></div></article><article id="range-inorganic" class="chapter" tabindex="-1"><div><h2>Inorganic chemicals</h2><p>Compare dense and light soda ash for glassmaking and detergents, or choose between ground and precipitated calcium carbonate for paints and plastics.</p><div class="examples"><a href="/products/soda-ash-dense/">Soda Ash Dense<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a><a href="/products/calcium-carbonate-gcc/">Calcium Carbonate GCC<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a><a href="/products/calcium-carbonate-pcc/">Calcium Carbonate PCC<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a></div><a class="button light" href="/products/inorganic/">Browse 44 products<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a></div></article><article id="range-organic" class="chapter" tabindex="-1"><div><h2>Organic chemicals</h2><p>Source citric acid in monohydrate or anhydrous form, glycerine in drums and gums in bags. Include the intended application when asking for a grade.</p><div class="examples"><a href="/products/citric-acid-monohydrate/">Citric Acid Monohydrate<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a><a href="/products/glycerine/">Glycerine<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a><a href="/products/xanthan-gum/">Xanthan Gum<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a></div><a class="button light" href="/products/organic/">Browse 42 products<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a></div></article><article id="range-specialty" class="chapter" tabindex="-1"><div><h2>Specialty chemicals</h2><p>For oilfield and process water enquiries, start with the job the chemical needs to do. Compare scavengers and corrosion inhibitors, then request technical data for the formulation.</p><div class="examples"><a href="/products/triazine-based-h2s-scavenger/">Triazine based H2S Scavenger<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a><a href="/products/oxygen-scavenger/">Oxygen Scavenger<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a><a href="/products/corrosion-inhibitor/">Corrosion Inhibitor<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a></div><a class="button light" href="/products/specialty/">Browse 7 products<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a></div></article></div></div></section><section class="company-summary" id="company" aria-labelledby="company-title"><div class="wrap company-layout"><div class="company-copy"><h2 id="company-title">From sample<br/>to <em>shipment.</em></h2><p>Strans Global helps manufacturers and distributors source industrial chemicals and minerals. We work with you to match the grade to your process, then plan packing and delivery.</p><a class="text-link" href="/about/">About Strans Global<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a></div><figure class="world" aria-hidden="true"><img src="/assets/globe.webp" width="1200" height="1200" loading="lazy" alt=""/><canvas id="globe"></canvas></figure><div class="company-figures"><a href="/products/"><strong>106</strong><span>Products</span></a><a href="#collections"><strong>4</strong><span>Material groups</span></a><a href="/industries/"><strong>23</strong><span>Industries</span></a></div></div></section><section id="applications" class="applications" aria-labelledby="applications-title"><div class="wrap exhibition-head"><h2 id="applications-title">Industries we supply<span>.</span></h2><a class="text-link" href="/industries/">All 23 industries<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a></div><div class="exhibition" role="group" aria-label="Featured industries"><button type="button" class="turn back-turn" aria-label="Previous industry"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></button><div class="lineup"><canvas aria-hidden="true"></canvas><div class="exhibit" data-slug="glass" data-tint="55d7e8"><a href="/industries/glass/"><img loading="lazy" draggable="false" width="900" height="900" src="/assets/industries/glass.webp" alt=""/><span>Glass<!-- --> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></span><small>Quartz powder, dense soda ash and feldspar</small></a><button type="button" aria-label="Preview Glass" tabindex="-1"></button></div><div class="exhibit" data-slug="paint" data-tint="ff917a"><a href="/industries/paint/"><img loading="lazy" draggable="false" width="900" height="900" src="/assets/industries/paint.webp" alt=""/><span>Paint<!-- --> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></span><small>Calcium carbonate, kaolin and talc</small></a><button type="button" aria-label="Preview Paint" tabindex="-1"></button></div><div class="exhibit" data-slug="agriculture" data-tint="c2db89"><a href="/industries/agriculture/"><img loading="lazy" draggable="false" width="900" height="900" src="/assets/industries/agriculture.webp" alt=""/><span>Agriculture<!-- --> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></span><small>Magnesium sulphate and urea phosphate</small></a><button type="button" aria-label="Preview Agriculture" tabindex="-1"></button></div><div class="exhibit" data-slug="pharma" data-tint="9ecfed"><a href="/industries/pharma/"><img loading="lazy" draggable="false" width="900" height="900" src="/assets/industries/pharma.webp" alt=""/><span>Pharmaceuticals<!-- --> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></span><small>Glycerine, sodium citrate and maltodextrin</small></a><button type="button" aria-label="Preview Pharmaceuticals" tabindex="-1"></button></div><div class="exhibit" data-slug="food" data-tint="ffd692"><a href="/industries/food/"><img loading="lazy" draggable="false" width="900" height="900" src="/assets/industries/food.webp" alt=""/><span>Food<!-- --> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></span><small>Citric acid, guar gum and modified starch</small></a><button type="button" aria-label="Preview Food" tabindex="-1"></button></div><div class="exhibit" data-slug="detergent" data-tint="94e3ff"><a href="/industries/detergent/"><img loading="lazy" draggable="false" width="900" height="900" src="/assets/industries/detergent.webp" alt=""/><span>Detergents<!-- --> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></span><small>Light soda ash, citric acid and cellulose</small></a><button type="button" aria-label="Preview Detergents" tabindex="-1"></button></div><div class="exhibit" data-slug="water-treatment" data-tint="77cbff"><a href="/industries/water-treatment/"><img loading="lazy" draggable="false" width="900" height="900" src="/assets/industries/water-treatment.webp" alt=""/><span>Water treatment<!-- --> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></span><small>Aluminium sulphate and ferric chloride</small></a><button type="button" aria-label="Preview Water treatment" tabindex="-1"></button></div><div class="exhibit" data-slug="ceramic" data-tint="f9cfa1"><a href="/industries/ceramic/"><img loading="lazy" draggable="false" width="900" height="900" src="/assets/industries/ceramic.webp" alt=""/><span>Ceramics<!-- --> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></span><small>China clay, dolomite and feldspar</small></a><button type="button" aria-label="Preview Ceramics" tabindex="-1"></button></div></div><button type="button" class="turn forward-turn" aria-label="Next industry"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></button><span class="exhibition-status" aria-live="polite" aria-atomic="true"></span></div></section><section class="quality-guide" id="quality" aria-labelledby="quality-title"><div class="wrap quality-layout"><h2 id="quality-title">Quality <em>&amp;</em><br/>documentation<em>.</em></h2><figure class="inspection" aria-hidden="true" data-sheet="0"><img src="/assets/guide-tds.webp" width="1000" height="1000" loading="lazy" alt="" draggable="false"/><canvas></canvas></figure><div class="paperwork"><details name="document-guide" open=""><summary>Technical data sheet<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></summary><p>Use the TDS to compare particle size, purity or concentration. Ask which values the supplier guarantees for your grade.</p></details><details name="document-guide"><summary>Safety data sheet<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></summary><p>Request the current SDS for the exact material and grade. Include the destination and the language your team needs.</p></details><details name="document-guide"><summary>Certificate of analysis<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></summary><p>A COA reports test results for a specific batch. Ask about availability and include the batch reference if you have it.</p></details><div class="quality-actions"><button class="button light" data-enquiry="documents" data-document="TDS">Request <!-- -->TDS<!-- --> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></button><a class="text-link" href="/quality/">Quality guide<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a></div></div></div></section><section id="values" class="ethos" aria-labelledby="values-title" data-choice="0"><div class="wrap ethos-layout"><h2 id="values-title">Our values<span>.</span></h2><figure class="brand-flower" aria-hidden="true"><img src="/assets/values.webp" alt="" width="1200" height="1200" draggable="false" loading="lazy"/><canvas></canvas></figure><div class="ethos-copy"><div class="principle"><h3><button type="button" aria-pressed="true">Listen first</button></h3><p>A glassmaker and a foundry can use the same mineral differently. We ask how you’ll use it before we suggest a grade.</p></div><div class="principle"><h3><button type="button" aria-pressed="false">Be specific</button></h3><p>Two grades can share an HS code. We compare the form, particle size and purity your process needs.</p></div><div class="principle"><h3><button type="button" aria-pressed="false">Keep buyers informed</button></h3><p>We confirm packing, paperwork and delivery details with you before the order moves ahead.</p></div><a class="text-link" href="/about/">About Strans Global<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a></div></div></section><section class="feature" id="shipment" aria-labelledby="shipment-title"><div class="shipment-frame" aria-hidden="true"><div class="shipment-view"><div class="shipment-world"><img class="shipment-photo" src="/assets/freight.webp" loading="lazy" alt="" width="2022" height="778" draggable="false"/><canvas></canvas></div></div></div><div class="wrap shipment-copy"><h2 id="shipment-title">From source<br/>to <em>shipment.</em></h2><p>Tell us the material, quantity and destination. We’ll help you compare grades and packing options for your order.</p><div class="shipment-actions"><button class="button light" data-enquiry="">Request a quote <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></button><a class="text-link" href="/about/">About us<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a></div></div></section><section id="insights" aria-labelledby="insights-title"><div class="wrap"><div class="shelf-head"><h2 id="insights-title">Material <em>insights.</em></h2><a class="text-link" href="/insights/">All insights<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a></div><div class="shelf"><a class="volume" href="/insights/gcc-vs-pcc/"><div class="binding"><div class="boards"><div class="cover-art"><img src="/assets/journal-calcite.webp" alt="" loading="lazy"/></div><span class="stamp" aria-hidden="true"></span><div class="cover-title"><h3>Calcium carbonate</h3><span>Ground or precipitated?<!-- --> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></span></div></div></div></a><a class="volume" href="/insights/dense-vs-light-soda-ash/"><div class="binding"><div class="boards"><div class="cover-art"><img src="/assets/journal-soda.webp" alt="" loading="lazy"/></div><span class="stamp" aria-hidden="true"></span><div class="cover-title"><h3>Soda ash</h3><span>Dense or light?<!-- --> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></span></div></div></div></a><a class="volume" href="/insights/sourcing-quartz/"><div class="binding"><div class="boards"><div class="cover-art"><img src="/assets/journal-quartz.webp" alt="" loading="lazy"/></div><span class="stamp" aria-hidden="true"></span><div class="cover-title"><h3>Quartz</h3><span>What to specify when ordering<!-- --> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></span></div></div></div></a></div></div></section><section class="guide" id="questions" aria-labelledby="questions-title"><div class="wrap guide-body"><div class="guide-title"><h2 id="questions-title">Sourcing<br/><em>questions.</em></h2><a class="text-link" href="/products/">Search all 106 products<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a><canvas class="folio" width="680" height="528" aria-hidden="true"></canvas></div><div class="answers"><details open=""><summary>How do I compare chemical grades?</summary><p>Compare the technical data sheets against your purchase specification. <a href="/products/soda-ash-light/">Soda Ash Light<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a> and <a href="/products/soda-ash-dense/">Soda Ash Dense<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a>, for example, differ in bulk density. For minerals, check particle size and purity.</p></details><details><summary>Can I search by Indian ITC-HS code?</summary><p>Enter all eight digits in the <a href="/products/">product catalog</a>. The code 28365000, for example, brings up both <a href="/products/calcium-carbonate/">GCC and PCC calcium carbonate</a>. Check the grade before requesting a quote.</p></details><details><summary>What bulk packaging is available?</summary><p>Packing varies by material. <a href="/products/sodium-bicarbonate/">Sodium Bicarbonate<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a> lists 25 kg and 50 kg packs. <a href="/products/talc-powder/">Talc Powder<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a> lists 25 kg and jumbo bags, while <a href="/products/glycerine/">Glycerine<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></a> lists 250 kg drums. Specify the pack size and total quantity you need.</p></details><details><summary>How do I request a quote or a safety data sheet?</summary><p>Choose a product in the <a href="/enquiry/">enquiry form</a> and select a price quotation, a safety data sheet (SDS) or both. For pricing, include your quantity, packing and destination. Copy or download the request to send to your representative.</p></details></div></div></section></main><footer id="footer" class="site-end"><div class="tide" aria-hidden="true"><canvas></canvas></div><div class="wrap"><div class="closing"><div class="footer-enquiry"><h2>What are you<br/><em>sourcing?</em></h2><form id="fast" action="/enquiry/"><label for="fast-name">Product or grade</label><input id="fast-name" name="product" list="product-options" placeholder="Product or grade"/><button class="button light" type="submit">Request a quote <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"></path></svg></button></form><a class="text-link" href="/catalog.csv" download=""><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"></path></svg>Download catalog</a></div><nav class="foot-links" aria-label="Footer"><div><h3>Materials</h3><a href="/products/minerals/">Minerals</a><a href="/products/inorganic/">Inorganic</a><a href="/products/organic/">Organic</a><a href="/products/specialty/">Specialty</a></div><div><h3>Company</h3><a href="/about/">About us</a><a href="/industries/">Industries</a><a href="/quality/">Quality</a><a href="/careers/">Careers</a></div><div><h3>Resources</h3><a href="/products/">All products</a><a href="/insights/">Insights</a><a href="/enquiry/">Product enquiry</a><a href="/contact/">Contact us</a></div></nav></div><a class="signature" href="/"><img src="/assets/reverse.svg" alt="Strans Global" width="557" height="100"/></a><div class="copyright"><span>© <span id="year"></span> Strans Global</span><a href="#top">Back to top <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"></path></svg></a></div></div></footer><dialog id="enquiry-dialog" aria-labelledby="enquiry-title"><div class="dialog-content"><form method="dialog" class="dialog-close"><button type="submit" aria-label="Close enquiry">×</button></form><h2 id="enquiry-title">Prepare a quote request</h2><p class="enquiry-help">Copy or download your request to send to sales. Nothing is sent automatically.</p><form id="enquiry-form" class="enquiry-form" data-sales-email=""><label>Product<input name="product" id="enquiry-product" list="product-options" required="" value=""/></label><datalist id="product-options"><option value="Acetyl Chloride"></option><option value="Acrylic Polymer Powder"></option><option value="Aluminium Hydroxide"></option><option value="Aluminium Sulphate"></option><option value="Ammonium Bisulphite"></option><option value="Ammonium Bisulphite (Catalysed)"></option><option value="Ammonium Bisulphite (Winterised)"></option><option value="Ammonium Molybdate"></option><option value="Ammonium Paratungstate"></option><option value="Ammonium Persulphate"></option><option value="Ammonium Thiosulphate"></option><option value="Barium Sulphate"></option><option value="Bentonite Crude"></option><option value="Bentonite Processed Ground"></option><option value="Calcium Carbonate GCC"></option><option value="Calcium Carbonate PCC"></option><option value="Calcium Chloride"></option><option value="Calcium Stearate"></option><option value="Carboxymethyl Cellulose (CMC)"></option><option value="Chloroacetyl Chloride"></option><option value="Citric Acid Anhydrous"></option><option value="Citric Acid Monohydrate"></option><option value="Cobalt Sulphate"></option><option value="Corrosion Inhibitor"></option><option value="DL Tartaric Acid"></option><option value="Dolomite"></option><option value="Enhanced Triazine-Based H₂S Scavenger"></option><option value="Feldspar"></option><option value="Ferric Chloride Anhydrous"></option><option value="Ferrous Sulphate"></option><option value="Glycerine"></option><option value="Guanidine Carbonate"></option><option value="Guanidine Nitrate"></option><option value="Guar Gum"></option><option value="Kaolin Ceramic Grade"></option><option value="Kaolin China Clay Crude"></option><option value="Kaolin Other Grade"></option><option value="Magnesium Carbonate"></option><option value="Magnesium Stearate"></option><option value="Magnesium Sulphate"></option><option value="Maltodextrin"></option><option value="Modified Starch"></option><option value="Monochloroacetic Acid"></option><option value="Monoethanolamine"></option><option value="Other Silica Sand"></option><option value="Oxygen Scavenger"></option><option value="Phosphoric Acid"></option><option value="Polyvinyl Acetate"></option><option value="Polyvinyl Alcohol (PVA)"></option><option value="Potassium Citrate"></option><option value="Potassium Hydroxide Pellets"></option><option value="Potassium Metabisulphite (Food Grade)"></option><option value="Potassium Sorbate"></option><option value="Potassium Thiosulphate"></option><option value="Precipitated Silica"></option><option value="Quartz Lumps"></option><option value="Quartz Powder"></option><option value="Resorcinol"></option><option value="Silica Sand Processed Brown"></option><option value="Silica Sand Processed White"></option><option value="Soda Ash Dense"></option><option value="Soda Ash Light"></option><option value="Sodium Acid Pyrophosphate"></option><option value="Sodium Alginate"></option><option value="Sodium Benzoate"></option><option value="Sodium Bicarbonate"></option><option value="Sodium Bisulphite (Food Grade)"></option><option value="Sodium Bisulphite (Technical Grade)"></option><option value="Sodium Bisulphite Solution"></option><option value="Sodium Citrate"></option><option value="Sodium Citrate Monohydrate"></option><option value="Sodium Dodecylbenzene Sulfonate Powder"></option><option value="Sodium Dodecylbenzene Sulfonate Solution"></option><option value="Sodium Formate"></option><option value="Sodium Gluconate"></option><option value="Sodium Hexametaphosphate"></option><option value="Sodium Metabisulphite (Food Grade)"></option><option value="Sodium Metabisulphite (Technical Grade)"></option><option value="Sodium Metasilicate Anhydrous"></option><option value="Sodium Metasilicate Nonahydrate"></option><option value="Sodium Metasilicate Pentahydrate"></option><option value="Sodium Molybdate"></option><option value="Sodium Monofluorophosphate"></option><option value="Sodium Nitrite"></option><option value="Sodium Orthosilicate"></option><option value="Sodium Silicate Powder (Alkaline)"></option><option value="Sodium Silicate Powder (Neutral)"></option><option value="Sodium Sulphate Anhydrous"></option><option value="Sodium Sulphite (Food Grade)"></option><option value="Sodium Sulphite (Technical Grade)"></option><option value="Sodium Tripolyphosphate (STPP)"></option><option value="Sodium Tungstate"></option><option value="Sorbitol"></option><option value="Sorbitol Powder"></option><option value="Starch"></option><option value="Stearic Acid"></option><option value="Talc Powder"></option><option value="Triazine based H2S Scavenger"></option><option value="Trichloroacetic Acid"></option><option value="Trichloroacetyl Chloride"></option><option value="Trichloroethylene"></option><option value="Trisodium Phosphate"></option><option value="Urea Phosphate"></option><option value="Xanthan Gum"></option><option value="Zinc Oxide"></option><option value="Zinc Stearate"></option></datalist><div class="form-pair" id="order-details"><label>Quantity <span>(optional)</span><input name="quantity" placeholder="e.g. 1,000 kg"/></label><label>Destination <span>(optional)</span><input name="destination"/></label></div><div class="form-pair"><label>Packaging <span>(optional)</span><input name="packaging" placeholder="Pack type and size"/></label><label>Reply email <span>(optional)</span><input type="email" autoComplete="email" name="replyEmail"/></label></div><label>Grade or specifications <span>(optional)</span><textarea name="notes" rows="2"></textarea></label><fieldset><legend>Include in your request</legend><label><input type="checkbox" name="pricing" checked=""/>Price quotation</label><label><input type="checkbox" name="documents" value="TDS"/>Technical data sheet (TDS)</label><label><input type="checkbox" name="documents" value="SDS"/>Safety data sheet (SDS)</label><label><input type="checkbox" name="documents" value="COA"/>Certificate of analysis (COA)</label></fieldset><button type="submit" class="button primary" id="enquiry-email" value="email" hidden="">Open email draft</button><div class="form-actions"><button class="button primary" type="submit" value="copy">Copy request</button><button class="button outline" type="submit" value="download">Download request</button></div><p id="enquiry-status" role="status" hidden=""></p><textarea id="enquiry-output" aria-label="Prepared enquiry" rows="5" readonly="" hidden=""></textarea></form></div></dialog></div>
+</body></html>
